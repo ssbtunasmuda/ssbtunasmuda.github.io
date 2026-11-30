@@ -88,3 +88,177 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .radar-legend>div{background:#f3f5ef;border:1px solid #dedccc;padding:10px 14px;border-radius:4px;display:flex;justify-content:space-between;gap:18px}
 .radar-legend b{color:#344f3d;font-size:17px}
 @media(max-width:600px){.radar-card{gap:12px;padding:13px}.radar-legend{width:100%}}
+
+
+/* =========================================================
+   MOBILE UX 2026 — SIM-SSB TUNAS MUDA
+   Mobile-first navigation, touch targets, cards and forms
+   ========================================================= */
+@media (max-width: 700px) {
+  :root {
+    --green:#173d32; --green2:#287052; --gold:#d9b45e;
+    --bg:#f4f7f5; --line:#e5ece7; --ink:#1c2c24; --muted:#718078;
+  }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    background:#f4f7f5;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:14px;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  }
+  .sidebar {
+    position:fixed; inset:auto 0 0 0; z-index:20;
+    width:100%; height:calc(68px + env(safe-area-inset-bottom));
+    padding:6px 5px env(safe-area-inset-bottom);
+    background:rgba(24,59,47,.97);
+    border:0; border-top:1px solid #ffffff20;
+    box-shadow:0 -8px 28px #102f241c;
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    display:block;
+  }
+  .brand,.side-note { display:none !important; }
+  .sidebar nav {
+    height:100%; display:flex; align-items:stretch; gap:3px;
+    overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+    overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+  }
+  .sidebar nav::-webkit-scrollbar { display:none; }
+  .nav {
+    flex:0 0 76px; min-width:76px; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; padding:6px 3px; border:0; border-radius:11px;
+    color:#c8d8d0; font:500 10px/1.15 Inter,system-ui,sans-serif;
+    text-align:center; white-space:normal; transform:none !important;
+  }
+  .nav span { display:block !important; margin:0; font-size:10px; line-height:1.1; }
+  .nav.active,.nav:hover {
+    background:#ffffff18; color:#f5d991;
+    border-left:0; box-shadow:inset 0 -2px 0 #e0bf70;
+  }
+  .main {
+    margin:0; min-height:100svh; padding:0 14px 22px;
+    background:#f4f7f5;
+  }
+  .topbar {
+    position:sticky; top:0; z-index:10;
+    height:auto; min-height:76px; margin:0 -14px 16px;
+    padding:13px 14px 12px;
+    background:rgba(244,247,245,.94);
+    border:0; border-bottom:1px solid #e2eae4;
+    display:flex; align-items:center; gap:10px;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .eyebrow { font:800 9px/1.2 Inter,system-ui,sans-serif; letter-spacing:1.35px; }
+  .topbar h1 {
+    margin:4px 0 0; font:750 21px/1.15 Inter,system-ui,sans-serif;
+    letter-spacing:-.55px; color:#1b3328;
+  }
+  .top-right { margin-left:auto; gap:7px; flex-shrink:0; font-size:0; }
+  .status-dot { width:8px; height:8px; flex:0 0 8px; }
+  .top-right .btn { font:650 11px Inter,system-ui,sans-serif; padding:9px 10px; border-radius:10px; }
+  #app { min-width:0; }
+  #app > * { min-width:0; }
+  .dash-hero {
+    min-height:0; padding:20px 17px; margin-bottom:13px;
+    border-radius:17px; gap:12px;
+    box-shadow:0 9px 22px #123b301b;
+  }
+  .dash-hero h2 { font:750 20px/1.2 Inter,system-ui,sans-serif; letter-spacing:-.5px; }
+  .dash-hero p { font:400 11px/1.5 Inter,system-ui,sans-serif; margin:0 0 13px; }
+  .dash-kicker { font:800 9px Inter,system-ui,sans-serif; }
+  .dash-cta { border-radius:10px; padding:10px 12px; font:700 11px Inter,system-ui,sans-serif; }
+  .hero-emblem { flex:0 0 64px; width:64px; height:64px; border-radius:17px; margin:0; font:800 21px Inter,sans-serif; }
+  .grid.stats,.stats,.dash-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .dash-stats { margin-bottom:13px; }
+  .dash-stats .card,.card { min-width:0; padding:13px; border-radius:14px; }
+  .dash-stats .stat-label,.stat-label { font:650 10px/1.35 Inter,system-ui,sans-serif; }
+  .dash-stats .stat-value,.stat-value { font:800 22px/1.1 Inter,system-ui,sans-serif; margin:8px 0 4px; }
+  .stat-foot { font:400 10px/1.35 Inter,system-ui,sans-serif; }
+  .grid.two,.dash-panels,.grid.fifa-groups { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .dash-card { padding:15px; }
+  .dash-card .section-head { margin-bottom:14px; }
+  .dash-card h2,.section-head h2,.card h2 { font:750 14px/1.3 Inter,system-ui,sans-serif; }
+  .dash-bottom { margin-top:16px; align-items:stretch; flex-direction:column; gap:11px; }
+  .quick-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .quick-links button { min-height:42px; padding:9px; border-radius:10px; font:700 11px Inter,system-ui,sans-serif; }
+  .toolbar { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .toolbar > * { width:100%; max-width:none; }
+  .input,select,textarea {
+    width:100%; min-height:43px; border-radius:10px; padding:10px 12px;
+    font:400 13px Inter,system-ui,sans-serif;
+  }
+  textarea { min-height:90px; }
+  .btn,button.btn {
+    min-height:41px; border-radius:10px; padding:10px 13px;
+    font:700 12px Inter,system-ui,sans-serif;
+  }
+  button { touch-action:manipulation; }
+  .form-grid { grid-template-columns:minmax(0,1fr); gap:11px; }
+  .field.full { grid-column:auto; }
+  .field label { font:700 11px Inter,system-ui,sans-serif; }
+  .table-wrap {
+    max-width:100%; overflow-x:auto; border-radius:12px;
+    -webkit-overflow-scrolling:touch;
+  }
+  table { min-width:620px; border-collapse:separate; border-spacing:0; }
+  th { position:sticky; top:0; background:#f7f9f7; z-index:1; font:750 10px Inter,sans-serif; }
+  td { font:400 11px/1.4 Inter,sans-serif; }
+  th,td { padding:11px 9px; }
+  .actions { flex-wrap:wrap; }
+  .actions button { min-height:34px; padding:7px 9px; border-radius:8px; font:650 10px Inter,sans-serif; }
+  .pill { font:750 9px Inter,sans-serif; }
+  .section-head { align-items:flex-start; gap:8px; }
+  .section-head > * { min-width:0; }
+  .player-profile { grid-template-columns:88px minmax(0,1fr); gap:12px; }
+  .player-photo { width:88px; height:108px; border-radius:12px; }
+  .profile-data { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .profile-data>div { padding:8px; border-radius:9px; }
+  .profile-data b { font-size:11px; }
+  .profile-data span { font-size:9px; }
+  .fifa-card { grid-template-columns:66px minmax(0,1fr); gap:10px; padding:12px; border-radius:14px; }
+  .fifa-player-photo { width:64px; height:78px; }
+  .fifa-player-main { gap:8px; min-width:0; }
+  .fifa-rating { font:800 30px/1 Georgia,serif; }
+  .fifa-name { font:750 16px/1.2 Inter,sans-serif; overflow-wrap:anywhere; }
+  .fifa-meta { font:10px/1.4 Inter,sans-serif; }
+  .fifa-last { grid-column:1/-1; font:10px/1.5 Inter,sans-serif; }
+  .fifa-panel { padding:13px; border-radius:12px; }
+  .fifa-panel h3 { font:750 14px Inter,sans-serif; }
+  .fifa-stat-row { grid-template-columns:minmax(78px,1fr) 1.4fr 25px; gap:7px; font:10px Inter,sans-serif; }
+  .screening-section { padding:11px; border-radius:11px; }
+  .screening-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .screening-grid label { font:700 10px Inter,sans-serif; }
+  .radar-card { padding:12px; gap:10px; border-radius:13px; }
+  .radar-chart { max-width:min(100%,270px); }
+  .radar-legend { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .radar-legend>div { padding:8px; border-radius:9px; gap:7px; font-size:10px; }
+  .radar-legend b { font-size:14px; }
+  .modal-back { place-items:end center; padding:0; }
+  .modal {
+    width:100%; max-height:91svh; padding:19px 15px calc(18px + env(safe-area-inset-bottom));
+    border-radius:20px 20px 0 0; border-top:4px solid #b69a62;
+    overflow:auto;
+  }
+  .modal h2 { font:750 18px Inter,sans-serif; }
+  .modal-actions { position:sticky; bottom:-18px; background:#fff; padding:12px 0 2px; }
+  .modal-actions .btn { flex:1; }
+  .notice { border-radius:11px; font:400 11px/1.5 Inter,sans-serif; }
+  .empty { padding:24px 12px; font-size:12px; }
+  footer { padding:22px 0 8px; text-align:center; font:10px Inter,sans-serif; }
+}
+@media (max-width:380px) {
+  .main { padding-left:11px; padding-right:11px; }
+  .topbar { margin-left:-11px; margin-right:-11px; padding-left:11px; padding-right:11px; }
+  .nav { flex-basis:70px; min-width:70px; }
+  .dash-hero { padding:17px 14px; }
+  .hero-emblem { width:54px; height:54px; flex-basis:54px; }
+  .quick-links { grid-template-columns:1fr 1fr; }
+  .player-profile { grid-template-columns:1fr; }
+  .profile-data { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width:700px) {
+    .card,.dash-hero,.nav { transition:box-shadow .18s ease, background .18s ease; }
+    .btn:active,.quick-links button:active { transform:scale(.98); }
+  }
+}
