@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d32"><link rel="manifest" href="manifest.webmanifest">
+<title>SIM-SSB Tunas Muda</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="crest">TM</div><div><b>TUNAS MUDA</b><small>Tunjungseto · SIM-SSB</small></div></div>
+  <nav id="nav">
+    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="players">♙ <span>Data Pemain</span></button>
+    <button class="nav" data-page="groups">⚽ <span>Kelompok Pemain</span></button>
+    <button class="nav" data-page="attendance">✓ <span>Absensi</span></button>
+    <button class="nav" data-page="assessment">◎ <span>Penilaian Progres</span></button>
+    <button class="nav" data-page="statistics">★ <span>Statistik Pemain</span></button>
+    <button class="nav" data-page="recommendations">✦ <span>Rekomendasi Bulanan</span></button>
+    <button class="nav" data-page="finance">▤ <span>Keuangan</span></button>
+    <button class="nav" data-page="reports">▧ <span>Rapor 3 Bulanan</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Pengaturan</span></button>
+  </nav>
+  <div class="side-note">Sistem administrasi dan pembinaan pemain</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">SSB TUNAS MUDA</span><h1 id="pageTitle">Dashboard</h1></div><div class="top-right"><span class="status-dot"></span><span>Memuat koneksi online…</span><button class="btn light" id="exportBtn">Ekspor data</button></div></header>
+<section id="app"></section>
+<footer>© <span id="year"></span> SSB Tunas Muda · SIM-SSB</footer>
+</main>
+<div id="modalRoot"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body></html>
