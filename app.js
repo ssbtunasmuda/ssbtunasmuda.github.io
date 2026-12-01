@@ -107,26 +107,32 @@ function playerForm(id){
  let p=db.players.find(x=>x.id===id)||{};
  modal(id?"Edit pemain":"Tambah pemain",`<form id="playerForm" class="form-grid">
  <div class="field"><label>Nama lengkap *</label><input class="input" name="name" required value="${esc(p.name||"")}"></div>
+ <div class="field"><label>Nama panggilan</label><input class="input" name="nickname" value="${esc(p.nickname||"")}"></div>
+ <div class="field"><label>Nomor induk pemain</label><input class="input" name="code" value="${esc(p.code||"")}"></div>
  <div class="field"><label>Kelompok usia *</label><select name="group" required>${groupOptions(p.group||db.groups[0]||"")}</select></div>
  <div class="field"><label>Tempat lahir</label><input class="input" name="birthPlace" value="${esc(p.birthPlace||"")}"></div>
  <div class="field"><label>Tanggal lahir</label><input class="input" type="date" name="birth" value="${esc(p.birth||"")}"></div>
+ <div class="field"><label>Jenis kelamin</label><select name="gender"><option value="">Pilih</option><option ${p.gender==="Laki-laki"?"selected":""}>Laki-laki</option><option ${p.gender==="Perempuan"?"selected":""}>Perempuan</option></select></div>
+ <div class="field"><label>Desa</label><input class="input" name="village" value="${esc(p.village||"")}"></div>
  <div class="field"><label>Tinggi badan (cm)</label><input class="input" type="number" min="0" step="0.1" name="height" value="${esc(p.height||"")}"></div>
  <div class="field"><label>Berat badan (kg)</label><input class="input" type="number" min="0" step="0.1" name="weight" value="${esc(p.weight||"")}"></div>
  <div class="field"><label>Kaki terkuat</label><select name="foot"><option value="">Pilih</option><option ${p.foot==="Kanan"?"selected":""}>Kanan</option><option ${p.foot==="Kiri"?"selected":""}>Kiri</option><option ${p.foot==="Keduanya"?"selected":""}>Keduanya</option></select></div>
  <div class="field"><label>Orang tua / wali</label><input class="input" name="parents" value="${esc(p.parents||p.guardian||"")}"></div>
  <div class="field"><label>Nomor WhatsApp</label><input class="input" name="phone" placeholder="08..." value="${esc(p.phone||"")}"></div>
- <div class="field"><label>Sekolah / kelas</label><input class="input" name="school" value="${esc(p.school||"")}"></div>
+ <div class="field"><label>Sekolah</label><input class="input" name="school" value="${esc(p.school||"")}"></div>
+ <div class="field"><label>Kelas</label><input class="input" name="schoolClass" value="${esc(p.schoolClass||"")}"></div>
+ <div class="field"><label>Tanggal bergabung</label><input class="input" type="date" name="joinDate" value="${esc(p.joinDate||p.joinedAt||"")}"></div>
  <div class="field"><label>Posisi bermain</label><input class="input" name="position" value="${esc(p.position||"")}"></div>
  <div class="field"><label>Status</label><select name="status"><option ${!p.status||p.status==="Aktif"?"selected":""}>Aktif</option><option ${p.status==="Nonaktif"?"selected":""}>Nonaktif</option><option ${p.status==="Keluar"?"selected":""}>Keluar</option></select></div>
  <div class="field full"><label>Alamat</label><textarea name="address">${esc(p.address||"")}</textarea></div></form>`,
- ()=>{let form=$("#playerForm");if(!form.reportValidity())return;let d=Object.fromEntries(new FormData(form));if(!d.name.trim())return alert("Nama wajib diisi");d.guardian=d.parents; if(id)Object.assign(p,d);else db.players.push({id:crypto.randomUUID(),code:"TM-"+new Date().getFullYear()+"-"+String(db.players.length+1).padStart(4,"0"),...d,photo:""});save();closeModal();render()})
+ ()=>{let form=$("#playerForm");if(!form.reportValidity())return;let d=Object.fromEntries(new FormData(form));if(!d.name.trim())return alert("Nama wajib diisi");d.guardian=d.parents; if(id){if(!d.code)d.code=p.code||"";Object.assign(p,d);}else{if(!d.code)d.code="TM-"+new Date().getFullYear()+"-"+String(db.players.length+1).padStart(4,"0");db.players.push({id:crypto.randomUUID(),...d,photo:""});}save();closeModal();render()})
 }
 function playerDetail(id){
  const p=db.players.find(x=>x.id===id);if(!p)return;
  const photo=p.photo?`<img class="player-photo" src="${p.photo}" alt="Foto ${esc(p.name)}">`:`<div class="player-photo placeholder-photo">Foto pemain</div>`;
  const rows=[["Nama",p.name],["Tempat lahir",p.birthPlace],["Tanggal lahir",p.birth],["Tinggi badan",p.height?`${p.height} cm`:""],["Berat badan",p.weight?`${p.weight} kg`:""],["Kaki terkuat",p.foot],["Orang tua / wali",p.parents||p.guardian],["Nomor WA",p.phone],["Status",p.status],["Kelompok",p.group]];
  modal("Profil pemain",`<div class="player-profile">${photo}<div class="profile-data">${rows.map(([k,v])=>`<div><span>${k}</span><b>${esc(v||"—")}</b></div>`).join("")}</div></div>
- <div class="actions" style="margin-top:14px"><button type="button" class="btn light" onclick="window.statPlayerId='${p.id}';closeModal();go('statistics')">Lihat statistik FIFA</button><button type="button" class="btn light" onclick="downloadPlayerBio('${p.id}')">Unduh biodata PDF</button><button type="button" class="btn" onclick="assessmentForm()">Input screening</button></div><div class="field full" style="margin-top:16px"><label>Upload / ganti foto pemain</label><input class="input" id="playerPhotoFile" type="file" accept="image/*"><small class="muted">Foto disimpan di browser perangkat ini. Gunakan gambar berukuran wajar.</small></div>`,
+ <div class="actions" style="margin-top:14px"><button type="button" class="btn light" onclick="window.statPlayerId='${p.id}';closeModal();go('statistics')">Lihat statistik FIFA</button><button type="button" class="btn light" onclick="playerForm('${p.id}')">Edit biodata</button><button type="button" class="btn light" onclick="downloadPlayerBio('${p.id}')">Unduh biodata PDF</button><button type="button" class="btn" onclick="assessmentForm()">Input screening</button></div><div class="field full" style="margin-top:16px"><label>Upload / ganti foto pemain</label><input class="input" id="playerPhotoFile" type="file" accept="image/*"><small class="muted">Foto disimpan di browser perangkat ini. Gunakan gambar berukuran wajar.</small></div>`,
  ()=>{const f=$("#playerPhotoFile").files[0];if(!f){closeModal();return}if(!f.type.startsWith("image/"))return alert("Pilih file gambar.");if(f.size>2*1024*1024)return alert("Ukuran foto maksimal 2 MB.");const r=new FileReader();r.onload=()=>{p.photo=r.result;save();closeModal();playerDetail(id)};r.readAsDataURL(f)},"Simpan foto");
  const file=$("#playerPhotoFile"); if(file)file.addEventListener("change",()=>{const f=file.files[0];if(f&&f.type.startsWith("image/")){const r=new FileReader();r.onload=()=>{const img=document.querySelector(".player-photo");if(img){img.src=r.result;img.classList.remove("placeholder-photo")}};r.readAsDataURL(f)}});
 }
