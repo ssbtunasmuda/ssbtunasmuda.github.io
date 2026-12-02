@@ -262,3 +262,6 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
     .btn:active,.quick-links button:active { transform:scale(.98); }
   }
 }
+
+/* Ikon bola klasik pada navigasi Kelompok Pemain */
+.nav-ball{width:16px;height:16px;display:inline-block;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
