@@ -71,3 +71,6 @@ Sebelum digunakan untuk kegiatan sehari-hari, lakukan pengujian dan ekspor cadan
 
 ## Fitur akuntansi (pembaruan)
 Menu Keuangan menyediakan Jurnal Umum berpasangan (debit/kredit), daftar rekening standar, buku besar per rekening, dan neraca saldo. Setiap transaksi kas dan pembayaran tagihan otomatis membentuk jurnal berpasangan sehingga neraca saldo dan buku besar langsung diperbarui. Transaksi lama yang belum memiliki jurnal akan dimigrasikan satu kali saat aplikasi dibuka. Kategori transaksi dipetakan ke rekening pendapatan/beban standar; periksa kembali akun lawan untuk transaksi khusus. Penghapusan transaksi juga menghapus jurnal otomatis yang terkait. Jurnal manual tetap dapat dicatat terpisah.
+
+
+Pembaruan kategori dan jurnal: kategori transaksi dapat ditambah langsung dari formulir pencatatan dan tersimpan untuk pemakaian berikutnya. Kategori Lain-lain otomatis dipetakan ke Pendapatan Lain-lain untuk pemasukan atau Beban Operasional untuk pengeluaran. Jurnal umum menampilkan nominal debit dan kredit secara terpisah dengan nilai seimbang. Saat aplikasi dibuka, jurnal otomatis dibangun ulang dari transaksi sumber; jurnal manual tetap dipertahankan.
