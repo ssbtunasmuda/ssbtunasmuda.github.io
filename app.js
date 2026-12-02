@@ -87,7 +87,23 @@ let page="dashboard";
 function go(p){page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("#pageTitle").textContent=({dashboard:"Dashboard",players:"Data Pemain",attendance:"Absensi",assessment:"Penilaian Progres",recommendations:"Rekomendasi Bulanan",finance:"Keuangan",reports:"Rapor 3 Bulanan",settings:"Pengaturan",groups:"Kelompok Pemain",statistics:"Statistik Pemain",matches:"Statistik Pertandingan",liveMatch:"Pertandingan Berlangsung"})[p];render()}
 $("#nav").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page)});
 function stat(label,value,foot){return `<div class="card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`}
-function render(){save();refreshBrand();const root=$("#app");if(page==="dashboard")root.innerHTML=dashboard();if(page==="players")root.innerHTML=playersPage();if(page==="groups")root.innerHTML=groupsPage();if(page==="attendance")root.innerHTML=attendancePage();if(page==="assessment")root.innerHTML=assessmentPage();if(page==="recommendations")root.innerHTML=recommendPage();if(page==="finance")root.innerHTML=financePage();if(page==="reports")root.innerHTML=reportsPage();if(page==="settings")root.innerHTML=settingsPage();if(page==="statistics")root.innerHTML=statisticsPage();if(page==="matches")root.innerHTML=matchesPage();if(page==="liveMatch")root.innerHTML=liveMatchPage()}
+function render(){save();refreshBrand();const root=$("#app");if(page==="dashboard")root.innerHTML=dashboard();if(page==="players")root.innerHTML=playersPage();if(page==="groups")root.innerHTML=groupsPage();if(page==="attendance")root.innerHTML=attendancePage();if(page==="assessment")root.innerHTML=assessmentPage();if(page==="recommendations")root.innerHTML=recommendPage();if(page==="finance")root.innerHTML=financePage();if(page==="reports")root.innerHTML=reportsPage();if(page==="settings")root.innerHTML=settingsPage();if(page==="statistics")root.innerHTML=statisticsPage();if(page==="matches")root.innerHTML=matchesPage();if(page==="liveMatch")root.innerHTML=liveMatchPage();paginateLongTables(root)}
+// Semua tabel daftar di halaman utama otomatis dibatasi 10 baris per halaman.
+window.longTablePages=window.longTablePages||{};
+function paginateLongTables(root){
+ if(!root)return;
+ root.querySelectorAll("table").forEach((table,index)=>{
+  const tbody=table.tBodies[0];if(!tbody)return;
+  const rows=Array.from(tbody.rows),size=10,key=`${page}-${index}`;
+  let nav=table.parentElement.querySelector(`:scope > .table-pagination`);
+  if(rows.length<=size){if(nav)nav.remove();rows.forEach(r=>r.hidden=false);return;}
+  const pages=Math.ceil(rows.length/size);let current=Math.max(0,Math.min(window.longTablePages[key]||0,pages-1));window.longTablePages[key]=current;
+  rows.forEach((row,i)=>row.hidden=!(i>=current*size&&i<(current+1)*size));
+  if(!nav){nav=document.createElement("div");nav.className="table-pagination";table.insertAdjacentElement("afterend",nav);}
+  nav.innerHTML=`<button type="button" class="btn light" data-step="-1" ${current===0?"disabled":""}>‹ Sebelumnya</button><span>Halaman ${current+1} dari ${pages} · ${rows.length} data</span><button type="button" class="btn light" data-step="1" ${current>=pages-1?"disabled":""}>Berikutnya ›</button>`;
+  nav.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{window.longTablePages[key]=current+Number(button.dataset.step);paginateLongTables(root)}));
+ });
+}
 function dashboard(){
  let active=db.players.filter(p=>p.status==="Aktif"||!p.status).length;
  let att=db.attendance.filter(a=>a.status==="Hadir").length,total=db.attendance.length;
@@ -146,7 +162,7 @@ function importPlayersExcel(input){
 }
 
 function playerRows(list){return list.length?list.map(p=>`<tr><td>${esc(p.code)}</td><td><button class="link-name" onclick="playerDetail('${p.id}')">${esc(p.name)}</button><div class="muted small">${esc(p.school||"")}</div></td><td><span class="pill">${esc(p.group)}</span></td><td>${esc(p.birth||"—")}</td><td>${esc(p.guardian||"—")}<div class="muted small">${esc(p.phone||"")}</div></td><td>${esc(p.status||"Aktif")}</td><td><div class="actions"><button onclick="playerForm('${p.id}')">Edit</button><button onclick="printPlayerCard('${p.id}')">Kartu</button><button onclick="removePlayer('${p.id}')">Hapus</button></div></td></tr>`).join(""):`<tr><td colspan="7" class="empty">Belum ada data pemain.</td></tr>`}
-function filterPlayers(){let q=$("#searchPlayer").value.toLowerCase(),g=$("#groupFilter").value;$("#playerRows").innerHTML=playerRows(db.players.filter(p=>(!g||p.group===g)&&(`${p.name} ${p.code}`.toLowerCase().includes(q))))}
+function filterPlayers(){let q=$("#searchPlayer").value.toLowerCase(),g=$("#groupFilter").value;$("#playerRows").innerHTML=playerRows(db.players.filter(p=>(!g||p.group===g)&&(`${p.name} ${p.code}`.toLowerCase().includes(q))));paginateLongTables($("#app"))}
 function modal(title,body,submit,label="Simpan"){
  $("#modalRoot").innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true"><h2 class="modal-title">${title}</h2><div class="modal-body">${body}</div><div class="modal-actions"><button class="btn light" onclick="closeModal()">Batal</button><button class="btn" id="modalSubmit">${label}</button></div></div></div>`;
  $("#modalSubmit").onclick=submit;
@@ -229,14 +245,31 @@ function printCards(list){
 function removePlayer(id){if(confirm("Hapus pemain ini? Riwayat transaksi/penilaian sebaiknya diarsipkan. Tindakan ini hanya menghapus profil lokal.")){db.players=db.players.filter(p=>p.id!==id);render()}}
 function attendancePage(){return `<div class="section-head"><div><h2>Absensi Latihan</h2><span class="muted small">Pilih sesi, status pemain sudah otomatis Hadir. Ubah hanya pemain yang izin, sakit, atau alpa.</span></div><button class="btn" onclick="sessionForm()">+ Buat sesi</button></div><div class="card table-wrap"><table><thead><tr><th>Tanggal</th><th>Kelompok</th><th>Materi / lokasi</th><th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alpa</th><th>Aksi</th></tr></thead><tbody>${db.sessions.length?db.sessions.slice().reverse().map(s=>{let a=db.attendance.filter(x=>x.session===s.id);return `<tr><td>${esc(s.date)}</td><td>${esc(s.group)}</td><td>${esc(s.material||"Latihan")}<div class="muted small">${esc(s.location||"")}</div></td>${["Hadir","Izin","Sakit","Alpa"].map(st=>`<td>${a.filter(x=>x.status===st).length}</td>`).join("")}<td><div class="actions"><button class="btn light" onclick="takeAttendance('${s.id}')">Buka absensi</button><button class="btn danger" onclick="removeAttendanceSession('${s.id}')">Hapus</button></div></td></tr>`}).join(""):`<tr><td colspan="8" class="empty">Belum ada sesi latihan.</td></tr>`}</tbody></table></div>`}
 function sessionForm(){modal("Buat sesi latihan",`<form id="sessionForm" class="form-grid"><div class="field"><label>Tanggal</label><input class="input" type="date" name="date" value="${today()}" required></div><div class="field"><label>Kelompok</label><select name="group" required>${groupOptions()}</select></div><div class="field"><label>Materi latihan</label><input class="input" name="material"></div><div class="field"><label>Lokasi</label><input class="input" name="location"></div></form>`,()=>{let form=$("#sessionForm");if(!form.reportValidity())return;let d=Object.fromEntries(new FormData(form));db.sessions.push({id:crypto.randomUUID(),...d});save();closeModal();render()})}
+// Presensi ditampilkan 10 pemain per halaman agar seluruh anggota kelompok tetap dapat diakses di HP.
+window.attendanceDraft = {};
+window.attendancePageIndex = 0;
+function renderAttendanceModalPage(){
+ const body=document.querySelector("#modalRoot .modal-body");if(!body)return;
+ const ps=window.attendancePlayers||[],pageSize=10,totalPages=Math.max(1,Math.ceil(ps.length/pageSize));
+ window.attendancePageIndex=Math.max(0,Math.min(window.attendancePageIndex,totalPages-1));
+ const start=window.attendancePageIndex*pageSize,visible=ps.slice(start,start+pageSize);
+ const rows=visible.map(p=>{const status=window.attendanceDraft[p.id]||"Hadir";return `<tr><td><b>${esc(p.name)}</b><div class="muted small">${esc(p.code||"")}</div></td><td><select class="attendance-status" data-player="${p.id}" onchange="attendanceSetStatus(this.dataset.player,this.value)">${["Hadir","Izin","Sakit","Alpa"].map(v=>`<option ${v===status?"selected":""}>${v}</option>`).join("")}</select></td></tr>`}).join("");
+ body.innerHTML=`<div class="attendance-toolbar"><b>${ps.length} pemain · Halaman ${window.attendancePageIndex+1}/${totalPages}</b><button type="button" class="btn light" onclick="attendanceSetAll('Hadir')">Semua Hadir</button><button type="button" class="btn light" onclick="attendanceSetAll('Alpa')">Semua Alpa</button></div><div class="table-wrap attendance-table"><table><thead><tr><th>Nama pemain</th><th style="width:145px">Status kehadiran</th></tr></thead><tbody>${rows}</tbody></table></div><div class="attendance-pagination"><button type="button" class="btn light" onclick="attendanceGoPage(-1)" ${window.attendancePageIndex===0?"disabled":""}>‹ Sebelumnya</button><span>Menampilkan ${start+1}–${Math.min(start+pageSize,ps.length)} dari ${ps.length} pemain</span><button type="button" class="btn light" onclick="attendanceGoPage(1)" ${window.attendancePageIndex>=totalPages-1?"disabled":""}>Berikutnya ›</button></div><p class="muted small">Pilih status tiap pemain, lalu simpan. Perubahan tetap tersimpan saat berpindah halaman.</p>`;
+}
+function attendanceSetStatus(player,status){window.attendanceDraft[player]=status;}
+function attendanceSetAll(status){(window.attendancePlayers||[]).forEach(p=>window.attendanceDraft[p.id]=status);renderAttendanceModalPage();}
+function attendanceGoPage(delta){window.attendancePageIndex+=delta;renderAttendanceModalPage();}
 function takeAttendance(id){
  const s=db.sessions.find(x=>x.id===id);if(!s)return;
  const ps=db.players.filter(p=>p.group===s.group&&p.status!=="Nonaktif"&&p.status!=="Keluar");
  if(!ps.length)return alert("Belum ada pemain aktif pada kelompok ini.");
- const rows=ps.map(p=>{const a=db.attendance.find(x=>x.session===id&&x.player===p.id);const status=a?.status||"Hadir";return `<tr><td><b>${esc(p.name)}</b><div class="muted small">${esc(p.code||"")}</div></td><td><select class="attendance-status" data-player="${p.id}">${["Hadir","Izin","Sakit","Alpa"].map(v=>`<option ${v===status?"selected":""}>${v}</option>`).join("")}</select></td></tr>`}).join("");
- modal(`Absensi ${s.group} · ${s.date}`,`<div class="attendance-toolbar"><b>${ps.length} pemain</b><button type="button" class="btn light" onclick="document.querySelectorAll('.attendance-status').forEach(x=>x.value='Hadir')">Semua Hadir</button><button type="button" class="btn light" onclick="document.querySelectorAll('.attendance-status').forEach(x=>x.value='Alpa')">Semua Alpa</button></div><div class="table-wrap attendance-table"><table><thead><tr><th>Nama pemain</th><th style="width:145px">Status kehadiran</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted small">Pilih status tiap pemain, lalu simpan. Tidak perlu mencentang satu per satu.</p>`,()=>{
-   document.querySelectorAll(".attendance-status").forEach(el=>{const player=el.dataset.player;let old=db.attendance.find(a=>a.session===id&&a.player===player);if(old)old.status=el.value;else db.attendance.push({id:crypto.randomUUID(),session:id,player,status:el.value});});save();closeModal();render();
+ window.attendancePlayers=ps;window.attendancePageIndex=0;window.attendanceDraft={};
+ ps.forEach(p=>{const a=db.attendance.find(x=>x.session===id&&x.player===p.id);window.attendanceDraft[p.id]=a?.status||"Hadir";});
+ modal(`Absensi ${s.group} · ${s.date}`,`<div class="muted small">Memuat daftar pemain...</div>`,()=>{
+   ps.forEach(p=>{const status=window.attendanceDraft[p.id]||"Hadir";let old=db.attendance.find(a=>a.session===id&&a.player===p.id);if(old)old.status=status;else db.attendance.push({id:crypto.randomUUID(),session:id,player:p.id,status});});
+   save();closeModal();render();
  });
+ renderAttendanceModalPage();
 }
 const SCREENING_GROUPS=[
  {key:"physical",label:"Fisik",items:[["speed","Kecepatan lari"],["agility","Kelincahan"],["endurance","Daya tahan"],["balance","Keseimbangan"],["coordination","Koordinasi tubuh"]]},

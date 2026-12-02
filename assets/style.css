@@ -311,3 +311,15 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
  .attendance-table td:first-child{min-width:0;overflow-wrap:anywhere}
  .attendance-status{max-width:none;width:100%;font-size:14px;padding:10px 7px}
 }
+
+/* Navigasi halaman daftar presensi */
+.attendance-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #e7e4da}
+.attendance-pagination span{font-size:12px;color:#6e756e;text-align:center;flex:1}
+.attendance-pagination .btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.attendance-pagination{display:grid;grid-template-columns:1fr 1fr}.attendance-pagination span{grid-column:1/-1;grid-row:1}.attendance-pagination .btn{width:100%;min-width:0}}
+
+/* Pagination konsisten untuk seluruh tabel daftar di aplikasi */
+.table-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid #e7e4da;background:#fff;flex-wrap:wrap}
+.table-pagination span{font-size:12px;color:#6e756e;text-align:center;flex:1}
+.table-pagination .btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.table-pagination{display:grid;grid-template-columns:1fr 1fr;padding:10px;gap:8px}.table-pagination span{grid-column:1/-1;grid-row:1}.table-pagination .btn{width:100%;min-width:0;padding:9px 7px;font-size:12px}}
