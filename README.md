@@ -67,3 +67,7 @@ Laporan laba rugi dihitung berdasarkan transaksi kas yang sudah dicatat pada per
 ## Hal yang perlu diperhatikan
 
 Sebelum digunakan untuk kegiatan sehari-hari, lakukan pengujian dan ekspor cadangan data secara berkala. Data pemain merupakan informasi pribadi, terutama karena sebagian pemain masih anak-anak. Batasi akses hanya kepada pengurus yang berkepentingan dan mintalah persetujuan orang tua atau wali sebelum menyimpan data pribadi maupun foto pemain.
+
+
+## Fitur akuntansi (pembaruan)
+Menu Keuangan kini menyediakan Jurnal Umum berpasangan (debit/kredit), daftar rekening standar, buku besar per rekening, dan neraca saldo. Data jurnal disimpan bersama data aplikasi pada penyimpanan lokal/Supabase. Setiap jurnal yang dibuat wajib memiliki nominal debit dan kredit yang sama. Jurnal umum merupakan modul pencatatan terpisah dari transaksi kas lama; migrasi otomatis transaksi lama ke jurnal tidak dilakukan agar akun lawan tidak ditebak.
