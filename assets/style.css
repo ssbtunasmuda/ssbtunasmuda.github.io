@@ -263,5 +263,20 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
   }
 }
 
-/* Ikon bola klasik pada navigasi Kelompok Pemain */
-.nav-ball{width:16px;height:16px;display:inline-block;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+
+/* Statistik performa pertandingan */
+.match-player{border:1px solid #ded8c8;background:#fbfaf5;padding:13px;margin:10px 0}
+.match-player-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.match-player-head input{width:18px;height:18px;accent-color:#49664f}
+.match-player-head small{color:#77776d;margin-left:auto}
+.match-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.match-metrics>label{display:grid;gap:5px;font-size:11px;font-weight:700;color:#586454}
+.match-metrics>label>span{display:flex;align-items:center;gap:5px}
+.match-metrics .input{width:100%;min-width:0;padding:8px 5px;text-align:center}
+.match-metrics i{font-style:normal;color:#8b8b80}
+.match-note{display:grid;gap:5px;font-size:11px;font-weight:700;color:#586454;margin-top:12px}
+.match-note .input{width:100%}
+@media(max-width:700px){.match-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Live match input - large touch controls for sideline use */
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px;background:#263f31;color:#fff;border:2px solid #b69a62;margin-bottom:12px}.live-top h2{margin:5px 0;font-size:22px}.live-top p{margin:0;color:#dce7dd;font-size:12px}.live-label{font:800 10px Arial;letter-spacing:1.3px;color:#f0d58d}.live-score{text-align:center;display:grid;gap:4px}.live-score small,.live-controls small{font-size:9px;letter-spacing:1px}.live-score b{font-size:30px;color:#f0d58d}.live-controls{display:flex;align-items:center;gap:15px;padding:12px;background:#f7f5ed;border:1px solid #d8d1c1;margin-bottom:12px}.live-controls>div{display:grid;gap:4px}.live-controls>div b{font-size:15px}.live-saved{margin-left:auto;color:#287052;font-size:11px;font-weight:700}.live-player-picker{display:flex;align-items:center;gap:10px;margin:12px 0}.live-player-picker label{font-weight:700}.live-player-picker select{max-width:320px}.live-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:14px;margin-top:12px}.live-stat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #e5e1d6}.live-stat>div:first-child{display:grid;gap:3px}.live-stat strong{font-size:22px;color:#344f3d}.live-stat small{font-size:10px;color:#777}.live-stat-actions{display:flex;gap:7px}.live-stat-actions button,.live-extra button{min-height:48px;padding:10px 13px;border:1px solid #d8d1c1;background:#f0eee5;border-radius:5px;font-weight:800;cursor:pointer}.live-stat-actions button.success{background:#dceee1;border-color:#8eb99a;color:#175a36}.live-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.live-extra button{display:flex;justify-content:space-between;align-items:center}.live-note{display:grid;gap:6px;margin:14px 0}.live-roster{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;padding:12px 8px;border:0;border-bottom:1px solid #e5e1d6;background:transparent;cursor:pointer}.live-roster.active{background:#e9eee7;color:#234c35;font-weight:800}.live-roster b{font-size:10px;white-space:nowrap}.live-footer{display:flex;justify-content:space-between;gap:10px;margin:15px 0}.live-footer button{min-height:48px}@media(max-width:700px){.live-top{padding:13px;align-items:flex-start}.live-top h2{font-size:18px}.live-score b{font-size:25px}.live-controls{flex-wrap:wrap}.live-saved{width:100%;margin-left:0}.live-player-picker{align-items:stretch;flex-direction:column}.live-player-picker select{max-width:none;width:100%}.live-layout{grid-template-columns:1fr}.live-stat{align-items:flex-start;flex-direction:column}.live-stat-actions{width:100%}.live-stat-actions button{flex:1;min-height:54px;font-size:14px}.live-extra button{min-height:52px}.live-roster{min-height:48px}.live-footer button{flex:1}}

@@ -1,4 +1,4 @@
-const CACHE = "sim-ssb-cache-v10";
+const CACHE = "sim-ssb-cache-v11";
 const FILES = [
   "./",
   "./index.html",
