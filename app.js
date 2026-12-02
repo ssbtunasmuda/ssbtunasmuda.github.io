@@ -18,6 +18,13 @@ async function startCloudApp(){
  if(error){loginScreen('Tidak dapat membaca database: '+error.message);return;}
  if(data?.payload){db=normalizeDb(data.payload);localStorage.setItem(KEY,JSON.stringify(db));}
  else {const local=JSON.parse(localStorage.getItem(KEY)||'null');if(local)db=normalizeDb(local);const {error:upErr}=await supabaseClient.from(CLOUD_TABLE).upsert({id:1,payload:db,updated_by:currentUser.id});if(upErr){loginScreen('Gagal menyiapkan data awal: '+upErr.message);return;}}
+ // Pastikan seluruh transaksi dari database lokal maupun Supabase memiliki jurnal otomatis.
+ // Jurnal manual dipertahankan; jurnal hasil transaksi dibangun ulang agar data lama ikut terjaring.
+ db.journalEntries=db.journalEntries.filter(j=>!j.sourceTransactionId);
+ db.transactions.forEach(t=>createJournalForTransaction(t));
+ localStorage.setItem(KEY,JSON.stringify(db));
+ const {error:journalSyncError}=await supabaseClient.from(CLOUD_TABLE).upsert({id:1,payload:db,updated_by:currentUser.id});
+ if(journalSyncError)console.error("Sinkronisasi jurnal otomatis gagal:",journalSyncError);
  const top=document.querySelector('.top-right');top.innerHTML=`<span id="cloudStatus" class="small">● Online</span><span class="small">${esc(currentUser.email||'Pengguna')}</span><button class="btn light" id="exportBtn">Ekspor data</button><button class="btn light" id="logoutBtn">Keluar</button>`;
  document.querySelector('#exportBtn').onclick=exportData;
  document.querySelector('#logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();location.reload();};
@@ -32,6 +39,7 @@ const DEFAULT_ACCOUNTS=[{code:"1-100",name:"Kas",type:"Aset"},{code:"1-110",name
 function accountForTransaction(t){
  const c=String(t.category||"Lain-lain").trim().toLowerCase();
  if(t.type==="Masuk"||t.type==="Pemasukan"){
+  if(c.includes("saldo awal")||c.includes("modal awal"))return "3-100";
   if(c.includes("spp")||c.includes("iuran"))return "4-100";
   if(c.includes("daftar"))return "4-200";
   if(c.includes("donasi")||c.includes("sponsor"))return "4-300";

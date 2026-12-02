@@ -74,3 +74,6 @@ Menu Keuangan menyediakan Jurnal Umum berpasangan (debit/kredit), daftar rekenin
 
 
 Pembaruan kategori dan jurnal: kategori transaksi dapat ditambah langsung dari formulir pencatatan dan tersimpan untuk pemakaian berikutnya. Kategori Lain-lain otomatis dipetakan ke Pendapatan Lain-lain untuk pemasukan atau Beban Operasional untuk pengeluaran. Jurnal umum menampilkan nominal debit dan kredit secara terpisah dengan nilai seimbang. Saat aplikasi dibuka, jurnal otomatis dibangun ulang dari transaksi sumber; jurnal manual tetap dipertahankan.
+
+
+Perbaikan sinkronisasi jurnal: setelah data Supabase dimuat, aplikasi membangun ulang jurnal otomatis dari seluruh transaksi yang tersimpan di cloud, lalu menyinkronkan hasilnya kembali. Ini memperbaiki kasus transaksi lama tidak muncul karena migrasi sebelumnya hanya berjalan sebelum data cloud dimuat. Kategori Saldo Awal diposting ke akun Ekuitas/Saldo Dana, bukan Pendapatan Lain-lain.
