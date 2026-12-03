@@ -510,3 +510,168 @@ table td{border-bottom:1px solid #e8dfd4}
 .-panel h3{color:var(--classic-wine);border-color:var(--gold)}
 .-stat-row .bar i{background:var(--green)}
 @media(max-width:900px){.sidebar{border-right-width:2px}}
+
+
+/* =========================================================
+   TEMA KLASIK VINTAGE — SSB TUNAS MUDA
+   Palet identitas: merah, jingga, krem, teal, cokelat
+   ========================================================= */
+:root{
+  --green:#4DA394;
+  --green2:#347f73;
+  --mint:#d8eee5;
+  --gold:#EF9A48;
+  --ink:#59322B;
+  --muted:#896b60;
+  --line:#dfc9a4;
+  --bg:#FFFCC7;
+  --classic-red:#D54751;
+  --classic-wine:#59322B;
+  --paper:#fff9dc;
+  --teal:#4DA394;
+  --orange:#EF9A48;
+}
+html{background:#FFFCC7}
+body{
+  color:#59322B;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(239,154,72,.10),transparent 30%),
+    radial-gradient(ellipse at 88% 92%,rgba(77,163,148,.10),transparent 34%),
+    #FFFCC7;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.sidebar{
+  background:#59322B;
+  color:#FFFCC7;
+  border-right:5px solid #EF9A48;
+  box-shadow:4px 0 18px rgba(89,50,43,.12);
+}
+.brand{border-bottom:1px solid rgba(255,252,199,.22);margin-bottom:15px}
+.brand b{color:#FFFCC7;letter-spacing:1.5px}
+.brand small,.side-note{color:#e8c9a5}
+.crest{
+  border:2px solid #EF9A48;
+  color:#FFFCC7;
+  background:#D54751;
+  border-radius:50%;
+  box-shadow:0 0 0 3px rgba(255,252,199,.12);
+}
+.nav{
+  color:#f6e9bd;
+  border:1px solid transparent;
+  border-radius:3px;
+  font-family:Georgia,"Times New Roman",serif;
+  transition:background .18s ease,border-color .18s ease;
+}
+.nav:hover,.nav.active{
+  color:#FFFCC7;
+  background:#4DA394;
+  border-color:#EF9A48;
+  border-left:4px solid #EF9A48;
+}
+.main{background:transparent}
+.topbar{border-bottom:3px double #EF9A48}
+.eyebrow{color:#347f73}
+.topbar h1,.brand b,.card h2,.card h3,.section-head h2,
+.dash-hero h2,.modal h2{
+  font-family:Georgia,"Times New Roman",serif;
+  color:#59322B;
+}
+.topbar h1{letter-spacing:.2px}
+.card{
+  background:#fffdf0;
+  border:1px solid #dfc9a4;
+  border-radius:5px;
+  box-shadow:0 3px 10px rgba(89,50,43,.07);
+}
+.dash-hero{
+  background:
+    radial-gradient(circle at 88% 18%,rgba(255,252,199,.18),transparent 25%),
+    linear-gradient(125deg,#4DA394 0%,#347f73 100%);
+  border:2px solid #EF9A48;
+  border-radius:5px;
+  box-shadow:inset 0 0 0 4px rgba(255,252,199,.12);
+}
+.dash-hero h2{color:#FFFCC7}
+.dash-kicker{color:#FFFCC7}
+.dash-cta{background:#EF9A48;color:#59322B;border:1px solid #FFFCC7;border-radius:3px}
+.hero-emblem{border:2px solid #EF9A48;background:#D54751;border-radius:50%}
+.dash-stats .card{border-top:4px solid #4DA394;border-radius:4px}
+.dash-stats .card:nth-child(2n){border-top-color:#D54751}
+.dash-stats .stat-value{color:#D54751}
+.stat-label,.stat-foot,.muted,.small{color:#896b60}
+.activity-icon{background:#e4f1e8;color:#347f73;border:1px solid #4DA394;border-radius:3px}
+.btn{
+  color:#FFFCC7;
+  background:#4DA394;
+  border:1px solid #347f73;
+  border-radius:3px;
+  font-family:Georgia,"Times New Roman",serif;
+  box-shadow:0 1px 0 rgba(89,50,43,.08);
+}
+.btn:hover{background:#347f73;opacity:1}
+.btn.light{background:#FFFCC7;color:#59322B;border:1px solid #dfc9a4}
+.btn.gold{background:#EF9A48;color:#59322B;border-color:#d98234}
+.btn.danger{background:#D54751;color:#fff9dc;border-color:#b83b45}
+button:focus-visible,.btn:focus-visible,.nav:focus-visible,
+.input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(239,154,72,.55);
+  outline-offset:2px;
+}
+.pill{background:#d8eee5;color:#347f73;border-radius:3px}
+.pill.warn{background:#fff0d6;color:#9b5b1d}
+.pill.red{background:#f9dfe0;color:#a62f3b}
+.input,select,textarea{
+  color:#59322B;background:#fffef4;border:1px solid #dfc9a4;border-radius:3px;
+}
+.input::placeholder,textarea::placeholder{color:#a58c7b}
+.input:focus,select:focus,textarea:focus{outline:2px solid rgba(77,163,148,.28);border-color:#4DA394}
+.field label{color:#765248}
+.modal-back{background:rgba(48,28,24,.72)}
+.modal{background:#fffdf0;border:1px solid #EF9A48;border-top:5px solid #D54751;border-radius:5px;box-shadow:0 18px 55px rgba(48,28,24,.28)}
+.notice{background:#fff1d8;border:1px solid #EF9A48;border-radius:3px;color:#76502c}
+.bar{background:#eee7ce;border-radius:2px}
+.bar i{background:#4DA394;border-radius:2px}
+table th{
+  color:#59322B;background:#f8edc9;
+  border-bottom:2px solid #EF9A48;
+  font-family:Georgia,"Times New Roman",serif;
+}
+table td{color:#59322B;border-bottom:1px solid #eee2c9}
+table tbody tr:nth-child(even){background:rgba(239,154,72,.055)}
+.link-name{color:#D54751}
+.quick-links button{border-radius:3px;border-color:#4DA394;color:#347f73;font-family:Georgia,"Times New Roman",serif}
+.report-development{
+  background:#fffdf0;border:1px solid #EF9A48;border-left:5px solid #4DA394;border-radius:4px;
+}
+.report-development h3{color:#D54751;border-bottom:1px solid #dfc9a4;font-family:Georgia,"Times New Roman",serif}
+.report-development-kicker{color:#347f73}
+.report-development p{background:#fbf3dc;border-left-color:#4DA394}
+.report-development p:nth-of-type(2){border-left-color:#D54751}
+.report-development p:nth-of-type(3){border-left-color:#EF9A48}
+.screening-section{background:#fff9e4;border-color:#dfc9a4}
+.screening-section h3{color:#D54751;border-bottom:2px solid #EF9A48}
+.fifa-player-card{
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(255,252,199,.28),transparent 35%),
+    linear-gradient(135deg,#D54751 0%,#59322B 54%,#347f73 100%);
+  border:3px solid #EF9A48;color:#FFFCC7;
+  box-shadow:0 10px 24px rgba(89,50,43,.2),inset 0 0 0 2px rgba(255,252,199,.2);
+}
+.fifa-player-card:before{border-color:rgba(255,252,199,.48)}
+.fifa-card-rating,.fifa-card-club,.fifa-card-position,.fifa-card-bottom{color:#FFFCC7}
+.fifa-card-club{border-color:rgba(255,252,199,.65)}
+.fifa-card-name{border-bottom-color:rgba(255,252,199,.55)}
+.fifa-card-meta{color:#fff1d8}
+.id-card{background:linear-gradient(145deg,#fffdf0 0%,#f8edc9 100%);border-color:#EF9A48}
+.id-position b{background:#4DA394;color:#FFFCC7!important}
+.card-overall{color:#D54751;border-left-color:#dfc9a4}
+.ranking-group h4{color:#59322B}
+.rank-number{background:#d8eee5;color:#347f73}
+.rank-1{background:#EF9A48;color:#59322B}
+.rank-2{background:#e9dfc9;color:#59322B}
+.rank-3{background:#f2d2c0;color:#59322B}
+footer{color:#98796c}
+@media(max-width:900px){
+  .sidebar{border-right-width:3px}
+}
