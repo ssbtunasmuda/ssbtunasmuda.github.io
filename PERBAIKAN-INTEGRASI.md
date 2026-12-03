@@ -19,5 +19,5 @@ Penilaian progres bulanan hanya mengukur empat aspek umum. Data tersebut tidak c
 
 - Unggah isi folder aplikasi hasil perbaikan ke hosting dengan struktur folder tetap.
 - Pastikan `supabase-config.js` menunjuk ke proyek Supabase yang benar.
-- Jalankan ulang `supabase-setup.sql` di SQL Editor agar kolom `updated_client` ditambahkan secara aman (skrip memakai `add column if not exists`), dengan autentikasi dan kebijakan RLS aktif.
+- Jika muncul error `Could not find the updated_client column`, jalankan `supabase-fix-updated-client.sql` di Supabase Dashboard > SQL Editor. Skrip menambahkan kolom hanya jika belum ada lalu meminta PostgREST memuat ulang schema cache. Alternatifnya, jalankan ulang `supabase-setup.sql`. Tidak ada payload atau data keuangan yang dihapus/diubah.
 - Sebelum deploy, ekspor cadangan dari aplikasi aktif. Saat login, payload Supabase yang sudah ada menjadi sumber utama; jangan mengosongkan tabel Supabase untuk mencoba versi baru.

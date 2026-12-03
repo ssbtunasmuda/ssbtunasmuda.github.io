@@ -58,3 +58,6 @@ create policy "authenticated manage gallery" on public.simssb_public_gallery
   for all to authenticated using (true) with check (true);
 grant select on public.simssb_public_gallery to anon, authenticated;
 grant insert, update, delete on public.simssb_public_gallery to authenticated;
+
+-- Muat ulang cache schema PostgREST setelah perubahan struktur tabel.
+NOTIFY pgrst, 'reload schema';
