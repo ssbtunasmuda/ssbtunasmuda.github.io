@@ -95,3 +95,8 @@ Aplikasi menyediakan halaman publik terpisah di `galeri.html`. Pengunjung dapat 
 Foto tidak otomatis dipublikasikan. Pengurus harus mencentang pilihan publikasi untuk tiap foto. Foto yang tidak dicentang hanya tampil di area pengurus. Sebelum memublikasikan foto anak, pastikan persetujuan orang tua/wali sudah diperoleh. Jangan masukkan data pribadi, nomor telepon, alamat, atau informasi sensitif ke keterangan foto.
 
 Halaman publik hanya membaca tabel `simssb_public_gallery` dengan kebijakan Row Level Security yang membatasi pengunjung tanpa login pada baris `is_public = true`. Data pemain, wali, absensi, rapor, dan keuangan tidak diberikan ke halaman publik.
+
+
+## Pembaruan cache browser (v15)
+
+Service Worker menggunakan strategi network-first untuk file aplikasi. Saat online, browser memeriksa versi terbaru dari hosting terlebih dahulu; cache hanya menjadi cadangan ketika offline. Permintaan ke Supabase dan CDN tidak disimpan dalam cache Service Worker. Saat tab kembali aktif, browser memeriksa pembaruan Service Worker tanpa memaksa reload agar data formulir tidak hilang.

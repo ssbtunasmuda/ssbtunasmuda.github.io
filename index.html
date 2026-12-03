@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173d32"><link rel="manifest" href="./manifest.webmanifest">
 <title>SIM-SSB Tunas Muda</title>
-<link rel="stylesheet" href="./assets/style.css?v=18">
+<link rel="stylesheet" href="./assets/style.css?v=19">
 </head>
 <body>
 <aside class="sidebar">
@@ -31,7 +31,26 @@
 </main>
 <div id="modalRoot"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase-config.js?v=12"></script>
+<script src="./supabase-config.js?v=13"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="./app.js?v=18"></script>
+<script src="./app.js?v=19"></script>
+<script>
+// Cek pembaruan saat halaman dibuka/kembali aktif tanpa memaksa reload,
+// agar isian formulir pengguna tidak hilang.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js?v=15", {updateViaCache: "none"})
+      .then(reg => reg.update().catch(() => {}))
+      .catch(() => {});
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      navigator.serviceWorker.getRegistration().then(reg => reg && reg.update().catch(() => {})).catch(() => {});
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    navigator.serviceWorker.getRegistration().then(reg => reg && reg.update().catch(() => {})).catch(() => {});
+  });
+}
+</script>
 </body></html>
