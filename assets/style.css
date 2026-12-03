@@ -354,3 +354,8 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .gallery-empty>span{font-size:27px}.gallery-empty b{font-size:13px}.gallery-empty small{font:11px Arial,sans-serif;max-width:380px;line-height:1.5}
 @media(max-width:1000px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.dash-gallery{padding:15px}.dash-gallery .section-head{flex-direction:column}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gallery-card>img{height:125px}.gallery-caption{padding:8px}.gallery-caption b{font-size:12px}}
+
+/* Kontrol publikasi galeri untuk pengurus */
+.gallery-public-toggle{display:flex;align-items:flex-start;gap:7px;font:12px Arial,sans-serif;color:#365747;line-height:1.4;cursor:pointer}
+.gallery-public-toggle input{margin:1px 0 0;accent-color:#236447;flex:0 0 auto}
+.gallery-state{color:#8b5b2a!important}.gallery-state.is-public{color:#18734a!important}

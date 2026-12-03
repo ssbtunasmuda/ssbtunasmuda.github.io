@@ -77,3 +77,21 @@ Pembaruan kategori dan jurnal: kategori transaksi dapat ditambah langsung dari f
 
 
 Perbaikan sinkronisasi jurnal: setelah data Supabase dimuat, aplikasi membangun ulang jurnal otomatis dari seluruh transaksi yang tersimpan di cloud, lalu menyinkronkan hasilnya kembali. Ini memperbaiki kasus transaksi lama tidak muncul karena migrasi sebelumnya hanya berjalan sebelum data cloud dimuat. Kategori Saldo Awal diposting ke akun Ekuitas/Saldo Dana, bukan Pendapatan Lain-lain.
+
+## Galeri foto publik tanpa login
+
+Aplikasi menyediakan halaman publik terpisah di `galeri.html`. Pengunjung dapat melihat foto yang dipublikasikan tanpa akun, sedangkan pengelolaan dan pengunggahan tetap dilakukan dari Dashboard oleh pengurus yang login.
+
+### Menyiapkan galeri publik di Supabase
+
+1. Buka Supabase Dashboard proyek SIM-SSB, lalu masuk ke **SQL Editor**.
+2. Jalankan isi file `public-gallery-setup.sql` (atau jalankan seluruh `supabase-setup.sql` yang sudah diperbarui).
+3. Unggah seluruh file versi baru ke hosting pada folder yang sama, termasuk `galeri.html` dan `public-gallery-setup.sql`.
+4. Login ke aplikasi pengurus, buka Dashboard, lalu pada setiap foto centang **Tampilkan untuk publik**.
+5. Bagikan alamat `https://alamat-hosting-anda/galeri.html` kepada orang tua dan masyarakat.
+
+### Privasi foto
+
+Foto tidak otomatis dipublikasikan. Pengurus harus mencentang pilihan publikasi untuk tiap foto. Foto yang tidak dicentang hanya tampil di area pengurus. Sebelum memublikasikan foto anak, pastikan persetujuan orang tua/wali sudah diperoleh. Jangan masukkan data pribadi, nomor telepon, alamat, atau informasi sensitif ke keterangan foto.
+
+Halaman publik hanya membaca tabel `simssb_public_gallery` dengan kebijakan Row Level Security yang membatasi pengunjung tanpa login pada baris `is_public = true`. Data pemain, wali, absensi, rapor, dan keuangan tidak diberikan ke halaman publik.

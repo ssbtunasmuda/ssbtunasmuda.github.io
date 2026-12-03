@@ -1,10 +1,11 @@
-const CACHE = "sim-ssb-cache-v13";
+const CACHE = "sim-ssb-cache-v14";
 const FILES = [
   "./",
   "./index.html",
+  "./galeri.html",
+  "./public-gallery-setup.sql",
   "./app.js",
   "./supabase-config.js",
-  "./assets/style.css",
   "./manifest.webmanifest"
 ];
 

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d32"><meta name="description" content="Galeri foto kegiatan dan dokumentasi SSB Tunas Muda.">
+<title>Galeri Kegiatan · SSB Tunas Muda</title>
+<link rel="stylesheet" href="./assets/style.css?v=18">
+<style>
+.public-gallery-page{max-width:1180px;margin:0 auto;padding:28px 20px 60px}.public-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.public-gallery-brand{display:flex;align-items:center;gap:12px}.public-gallery-logo{width:48px;height:48px;border-radius:12px;background:#173d32;color:white;display:grid;place-items:center;font-weight:800;letter-spacing:1px}.public-gallery-brand h1{font-size:20px;margin:0;color:#173d32}.public-gallery-brand p{margin:4px 0 0;color:#6a786f;font-size:12px}.public-gallery-hero{background:linear-gradient(120deg,#173d32,#2d6851);color:white;padding:30px;border-radius:16px;margin-bottom:25px}.public-gallery-hero span{font-size:11px;letter-spacing:2px;font-weight:700;opacity:.8}.public-gallery-hero h2{font-size:clamp(24px,4vw,36px);margin:9px 0}.public-gallery-hero p{margin:0;max-width:620px;line-height:1.6;color:#e1eee7}.public-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.public-photo{background:white;border:1px solid #e1e8e2;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #173d320b}.public-photo img{display:block;width:100%;height:230px;object-fit:cover;background:#e9eee9}.public-photo-info{padding:14px}.public-photo-info h3{margin:0 0 6px;font-size:16px;color:#183e32}.public-photo-info time{font-size:12px;color:#718078}.public-photo-info p{font-size:13px;line-height:1.5;color:#53645a;margin:9px 0 0;white-space:pre-wrap}.public-gallery-empty{background:white;border:1px dashed #cbd8cf;border-radius:14px;padding:40px 20px;text-align:center;color:#617168;grid-column:1/-1}.public-gallery-empty b{display:block;color:#244a3d;margin-bottom:6px}.public-gallery-footer{text-align:center;color:#839087;font-size:12px;margin-top:35px}.public-gallery-footer a{color:#315f4c}@media(max-width:800px){.public-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-photo img{height:190px}}@media(max-width:560px){.public-gallery-page{padding:18px 13px 40px}.public-gallery-head{align-items:flex-start;flex-direction:column}.public-gallery-hero{padding:23px 19px}.public-gallery-grid{grid-template-columns:1fr}.public-photo img{height:auto;max-height:340px}}
+</style>
+</head>
+<body style="background:#f4f7f4;min-height:100vh">
+<main class="public-gallery-page">
+<header class="public-gallery-head"><div class="public-gallery-brand"><div class="public-gallery-logo">TM</div><div><h1>SSB Tunas Muda</h1><p>Tunjungseto · Dokumentasi Kegiatan</p></div></div><a class="btn light" href="./index.html">Masuk area pengurus</a></header>
+<section class="public-gallery-hero"><span>GALERI PUBLIK</span><h2>Aktivitas dan Cerita Kami</h2><p>Dokumentasi latihan, pertandingan, turnamen, dan kebersamaan keluarga besar SSB Tunas Muda.</p></section>
+<section><div class="section-head"><div><h2 style="margin:0;color:#173d32">Foto Kegiatan</h2><p class="muted small" style="margin:5px 0 0">Foto yang ditampilkan telah dipilih untuk dibagikan kepada masyarakat.</p></div></div><div id="publicGalleryGrid" class="public-gallery-grid"><div class="public-gallery-empty">Memuat dokumentasi kegiatan…</div></div></section>
+<footer class="public-gallery-footer">© <span id="year"></span> SSB Tunas Muda · <a href="./index.html">Area pengurus</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js?v=13"></script>
+<script>
+(()=>{
+ const root=document.getElementById('publicGalleryGrid');document.getElementById('year').textContent=new Date().getFullYear();
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const showError=msg=>root.innerHTML=`<div class="public-gallery-empty"><b>Galeri belum dapat dimuat</b>${esc(msg)}<p>Silakan coba beberapa saat lagi.</p></div>`;
+ async function load(){
+  if(!window.supabase||!window.SIMSSB_CONFIG?.url||!window.SIMSSB_CONFIG?.anonKey){showError('Konfigurasi layanan galeri belum tersedia.');return;}
+  const client=window.supabase.createClient(window.SIMSSB_CONFIG.url,window.SIMSSB_CONFIG.anonKey);
+  const {data,error}=await client.from('simssb_public_gallery').select('id,title,date,description,image,created_at').eq('is_public',true).order('created_at',{ascending:false}).limit(100);
+  if(error){showError('Galeri belum disiapkan oleh administrator.');console.error(error);return;}
+  if(!data?.length){root.innerHTML='<div class="public-gallery-empty"><b>Belum ada dokumentasi yang dipublikasikan</b>Foto kegiatan akan muncul di halaman ini setelah dipilih oleh pengurus.</div>';return;}
+  root.innerHTML=data.map(item=>`<article class="public-photo"><img src="${item.image}" alt="${esc(item.title||'Kegiatan SSB Tunas Muda')}" loading="lazy"><div class="public-photo-info"><h3>${esc(item.title||'Kegiatan SSB Tunas Muda')}</h3>${item.date?`<time datetime="${esc(item.date)}">${new Date(item.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</time>`:''}${item.description?`<p>${esc(item.description)}</p>`:''}</div></article>`).join('');
+ }
+ load().catch(e=>{console.error(e);showError('Terjadi kendala saat menghubungkan galeri.');});
+})();
+</script>
+</body></html>
