@@ -29,3 +29,6 @@ create policy "authenticated manage gallery"
 
 grant select on public.simssb_public_gallery to anon, authenticated;
 grant insert, update, delete on public.simssb_public_gallery to authenticated;
+
+-- Minta PostgREST memperbarui schema cache agar tabel langsung dikenali API.
+notify pgrst, 'reload schema';

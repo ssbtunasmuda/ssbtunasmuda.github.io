@@ -85,8 +85,8 @@ Aplikasi menyediakan halaman publik terpisah di `galeri.html`. Pengunjung dapat 
 ### Menyiapkan galeri publik di Supabase
 
 1. Buka Supabase Dashboard proyek SIM-SSB, lalu masuk ke **SQL Editor**.
-2. Jalankan isi file `public-gallery-setup.sql` (atau jalankan seluruh `supabase-setup.sql` yang sudah diperbarui).
-3. Unggah seluruh file versi baru ke hosting pada folder yang sama, termasuk `galeri.html` dan `public-gallery-setup.sql`.
+2. Buka file `public-gallery-setup.sql`, salin seluruh isinya, tempel ke **Supabase → SQL Editor → New query**, lalu klik **Run**. Pastikan proyek Supabase yang dibuka sama dengan URL pada `supabase-config.js`. Script ini membuat tabel `public.simssb_public_gallery`, mengatur RLS dan hak akses, lalu meminta PostgREST memuat ulang schema cache. Jangan hanya mengunggah file SQL ke GitHub/hosting; SQL harus dijalankan di SQL Editor Supabase.
+3. Setelah SQL berhasil (status Success), tunggu sekitar 10–30 detik. Jika masih muncul pesan schema cache, jalankan `NOTIFY pgrst, 'reload schema';` di SQL Editor dan muat ulang aplikasi. Kemudian unggah seluruh file versi baru ke hosting pada folder yang sama, termasuk `galeri.html`.
 4. Login ke aplikasi pengurus, buka Dashboard, lalu pada setiap foto centang **Tampilkan untuk publik**.
 5. Bagikan alamat `https://alamat-hosting-anda/galeri.html` kepada orang tua dan masyarakat.
 
