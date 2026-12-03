@@ -444,3 +444,69 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .card-overall{width:10mm;flex:0 0 10mm;align-self:flex-start;text-align:center;border-left:.3mm solid #d1d9d1;padding-left:2mm;color:#315b42}.card-overall b{display:block;font-size:15pt;line-height:1}.card-overall small{font-size:5pt;letter-spacing:.5pt;font-weight:bold}
 .card-photo{width:21mm;height:24mm;object-fit:cover;object-position:center 20%;flex:0 0 21mm}
 .fifa-card-portrait img{object-fit:cover;object-position:center 18%;border-radius:8px}
+
+
+/* PALET KLASIK SIM-SSB TUNAS MUDA — identitas warna */
+:root{
+ --green:#2BAF90;
+ --green2:#247f6b;
+ --mint:#A1D4B1;
+ --gold:#F1A512;
+ --ink:#382b2c;
+ --muted:#76696a;
+ --line:#d8c9bd;
+ --bg:#f4efe6;
+ --classic-red:#DD4111;
+ --classic-wine:#8C0027;
+}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+.sidebar{background:var(--classic-wine);border-right:4px double var(--gold);box-shadow:none}
+.brand b,.topbar h1,.card h2,.card h3,.section-head h2,.dash-hero h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:.15px}
+.brand small{color:#f0d6dc}
+.crest{border:2px solid var(--gold);color:var(--gold);border-radius:3px}
+.nav{font-family:Georgia,"Times New Roman",serif;color:#f5e8e9;border-radius:2px;border-bottom:1px solid #ffffff20}
+.nav:hover,.nav.active{background:#6e0929;border-left:3px solid var(--gold);color:#fff}
+.main{background:var(--bg)}
+.topbar{border-bottom:3px double #c9bba9}
+.eyebrow{color:var(--green2)}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 6px #4a292008}
+.dash-hero{background:var(--classic-wine);border:1px solid var(--gold);border-radius:4px;box-shadow:none}
+.dash-hero:after{border:1px solid #ffffff20;box-shadow:0 0 0 26px #ffffff08;transform:rotate(45deg)}
+.dash-kicker{color:var(--mint)}
+.dash-cta{background:var(--gold);color:#4a3020;border-radius:2px}
+.hero-emblem{border:2px solid var(--gold);border-radius:3px;transform:none}
+.dash-stats .card{border-top:3px solid var(--green);border-radius:3px}
+.dash-stats .stat-value{color:var(--classic-wine)}
+.activity-icon{background:#e5f2e8;color:var(--green2);border:1px solid var(--mint);border-radius:3px}
+.btn{background:var(--green);border:1px solid #238b73;border-radius:3px;font-family:Georgia,"Times New Roman",serif}
+.btn:hover{background:var(--green2);opacity:1}
+.btn.light{background:#e7f1e7;color:#245c4d;border:1px solid var(--mint)}
+.btn.gold{background:var(--gold);color:#442d08;border-color:#d99a0a}
+.btn.danger{background:var(--classic-red);border-color:#c3370d}
+.pill{background:#e1f1e7;color:#23634f;border-radius:2px}
+.pill.warn{background:#fff0ce;color:#815400}
+.pill.red{background:#f9e2dc;color:#9b2d10}
+.input,select,textarea{border:1px solid #d7cbbd;border-radius:2px;background:#fffefa;color:var(--ink)}
+.input:focus,select:focus,textarea:focus{outline:2px solid #2BAF9040;border-color:var(--green)}
+.modal{border-radius:4px;border-top:4px solid var(--gold);background:#fffdf8}
+.notice{background:#fff3d8;border:1px solid var(--gold);border-radius:3px;color:#6b4a0b}
+.bar{background:#e7e4d9;border-radius:0}
+.bar i{background:var(--green);border-radius:0}
+table th{color:var(--classic-wine);border-bottom:2px solid var(--gold);font-family:Georgia,"Times New Roman",serif}
+table td{border-bottom:1px solid #e8dfd4}
+.link-name{color:var(--classic-wine)}
+.quick-links button{border-radius:2px;border-color:var(--mint);color:#216a57;font-family:Georgia,"Times New Roman",serif}
+.report-development{margin:22px 0;padding:18px 20px;border:1px solid var(--gold);border-left:5px solid var(--green);border-radius:3px;background:#fffdf6;break-inside:avoid}
+.report-development h3{color:var(--classic-wine);font-family:Georgia,"Times New Roman",serif;border-bottom:1px solid #e4d7c3;padding-bottom:9px}
+.report-development-kicker{font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:var(--green2);margin-bottom:7px}
+.report-development p{padding:8px 10px;margin:8px 0;background:#f5f1e8;border-left:3px solid var(--mint)}
+.report-development p:nth-of-type(2){border-left-color:var(--classic-red)}
+.report-development p:nth-of-type(3){border-left-color:var(--gold)}
+.report-development .muted{background:transparent;border:0;padding:0}
+.screening-section{background:#faf7ef;border-color:#d8c9bd}
+.screening-section h3{color:var(--classic-wine);border-bottom:2px solid var(--gold)}
+.-card{background:linear-gradient(110deg,#8C0027,#6f1832);border:2px solid var(--gold);border-radius:3px;box-shadow:none}
+.-tier{color:var(--gold);border-color:var(--gold)}
+.-panel h3{color:var(--classic-wine);border-color:var(--gold)}
+.-stat-row .bar i{background:var(--green)}
+@media(max-width:900px){.sidebar{border-right-width:2px}}
