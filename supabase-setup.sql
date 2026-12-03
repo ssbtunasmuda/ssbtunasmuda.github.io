@@ -5,8 +5,10 @@ create table if not exists public.simssb_app_state (
   id integer primary key check (id = 1),
   payload jsonb not null default '{}'::jsonb,
   updated_by uuid references auth.users(id),
+  updated_client text,
   updated_at timestamptz not null default now()
 );
+alter table public.simssb_app_state add column if not exists updated_client text;
 
 alter table public.simssb_app_state enable row level security;
 

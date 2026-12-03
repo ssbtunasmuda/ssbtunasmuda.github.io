@@ -110,3 +110,8 @@ Service Worker menggunakan strategi network-first untuk file aplikasi. Saat onli
 - Data penilaian disimpan pada state aplikasi yang sama dan mengikuti sinkronisasi Supabase Realtime yang sudah digunakan.
 - Statistik pemain tetap dipertahankan; seluruh label dan keterangan bertema federasi dihapus.
 - Ikon sidebar disederhanakan menjadi simbol klasik monokrom.
+
+
+## Catatan perbaikan integrasi V18
+
+Lihat `PERBAIKAN-INTEGRASI.md` untuk rincian integrasi ID pemain, statistik, rapor, Supabase, dan jaminan bahwa data keuangan tidak dimigrasikan atau dihapus.
