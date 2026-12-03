@@ -56,7 +56,7 @@ Pada setiap sesi latihan, status pemain dapat diatur menjadi Hadir, Izin, Sakit,
 
 Penilaian perkembangan mencakup aspek fisik, teknik, pemahaman permainan, serta mental dan sikap. Hasil screening dapat disimpan sebagai riwayat agar pelatih bisa melihat perubahan kemampuan pemain dari waktu ke waktu.
 
-Penilaian OVR di aplikasi merupakan alat bantu pemantauan internal SSB, bukan rating resmi FIFA atau penilaian bakat profesional.
+Penilaian OVR di aplikasi merupakan alat bantu pemantauan internal SSB, bukan rating resmi federasi sepak bola atau penilaian bakat profesional.
 
 ## Keuangan dan laporan
 
@@ -100,3 +100,13 @@ Halaman publik hanya membaca tabel `simssb_public_gallery` dengan kebijakan Row 
 ## Pembaruan cache browser (v15)
 
 Service Worker menggunakan strategi network-first untuk file aplikasi. Saat online, browser memeriksa versi terbaru dari hosting terlebih dahulu; cache hanya menjadi cadangan ketika offline. Permintaan ke Supabase dan CDN tidak disimpan dalam cache Service Worker. Saat tab kembali aktif, browser memeriksa pembaruan Service Worker tanpa memaksa reload agar data formulir tidak hilang.
+
+
+## Pembaruan V17 — Penilaian perkembangan bulanan
+- Penilaian pemain per bulan oleh Pelatih atau Pengurus.
+- Empat aspek: teknik, fisik, taktik, serta sikap dan kedisiplinan (skala 1–5).
+- Catatan perkembangan dan rekomendasi latihan.
+- Riwayat bulanan, rata-rata per aspek, grafik perkembangan, dan cetak/simpan PDF melalui dialog cetak browser.
+- Data penilaian disimpan pada state aplikasi yang sama dan mengikuti sinkronisasi Supabase Realtime yang sudah digunakan.
+- Statistik pemain tetap dipertahankan; seluruh label dan keterangan bertema federasi dihapus.
+- Ikon sidebar disederhanakan menjadi simbol klasik monokrom.

@@ -4,23 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173d32"><link rel="manifest" href="./manifest.webmanifest">
 <title>SIM-SSB Tunas Muda</title>
-<link rel="stylesheet" href="./assets/style.css?v=19">
+<link rel="stylesheet" href="./assets/style.css?v=20">
 </head>
 <body>
 <aside class="sidebar">
   <div class="brand"><div class="crest">TM</div><div><b>TUNAS MUDA</b><small>Tunjungseto · SIM-SSB</small></div></div>
   <nav id="nav">
-    <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
-    <button class="nav" data-page="players">♙ <span>Data Pemain</span></button>
-    <button class="nav" data-page="groups">⚽ <span>Kelompok Pemain</span></button>
-    <button class="nav" data-page="attendance">✓ <span>Absensi</span></button>
-    <button class="nav" data-page="assessment">◎ <span>Penilaian Progres</span></button>
-    <button class="nav" data-page="statistics">★ <span>Statistik Pemain</span></button>
-    <button class="nav" data-page="matches">⚽ <span>Statistik Pertandingan</span></button>
-    <button class="nav" data-page="recommendations">✦ <span>Rekomendasi Bulanan</span></button>
-    <button class="nav" data-page="finance">▤ <span>Keuangan</span></button>
-    <button class="nav" data-page="reports">▧ <span>Rapor 3 Bulanan</span></button>
-    <button class="nav" data-page="settings">⚙ <span>Pengaturan</span></button>
+    <button class="nav active" data-page="dashboard"><i class="nav-icon" aria-hidden="true">▦</i><span>Dashboard</span></button>
+    <button class="nav" data-page="players"><i class="nav-icon" aria-hidden="true">♙</i><span>Data Pemain</span></button>
+    <button class="nav" data-page="groups"><i class="nav-icon" aria-hidden="true">◈</i><span>Kelompok Pemain</span></button>
+    <button class="nav" data-page="attendance"><i class="nav-icon" aria-hidden="true">✓</i><span>Absensi</span></button>
+    <button class="nav" data-page="assessment"><i class="nav-icon" aria-hidden="true">◉</i><span>Penilaian Progres</span></button>
+    <button class="nav" data-page="statistics"><i class="nav-icon" aria-hidden="true">✦</i><span>Statistik Pemain</span></button>
+    <button class="nav" data-page="matches"><i class="nav-icon" aria-hidden="true">◈</i><span>Statistik Pertandingan</span></button>
+    <button class="nav" data-page="recommendations"><i class="nav-icon" aria-hidden="true">◇</i><span>Rekomendasi Bulanan</span></button>
+    <button class="nav" data-page="finance"><i class="nav-icon" aria-hidden="true">▤</i><span>Keuangan</span></button>
+    <button class="nav" data-page="reports"><i class="nav-icon" aria-hidden="true">▧</i><span>Rapor 3 Bulanan</span></button>
+    <button class="nav" data-page="settings"><i class="nav-icon" aria-hidden="true">⚙</i><span>Pengaturan</span></button>
   </nav>
   <div class="side-note">Mendampingi pengelolaan latihan dan perkembangan pemain</div>
 </aside>
@@ -33,13 +33,13 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js?v=13"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="./app.js?v=19"></script>
+<script src="./app.js?v=20"></script>
 <script>
 // Cek pembaruan saat halaman dibuka/kembali aktif tanpa memaksa reload,
 // agar isian formulir pengguna tidak hilang.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=15", {updateViaCache: "none"})
+    navigator.serviceWorker.register("./sw.js?v=16", {updateViaCache: "none"})
       .then(reg => reg.update().catch(() => {}))
       .catch(() => {});
   });

@@ -74,11 +74,11 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .attendance-status{width:100%;min-width:120px;font-weight:700;padding:9px;border-radius:3px}
 @media(max-width:600px){.attendance-toolbar{align-items:stretch}.attendance-toolbar button{flex:1}}
 
-/* FIFA-inspired player attributes and quarterly screening */
-.fifa-card{display:grid;grid-template-columns:112px 1fr 150px;gap:18px;align-items:center;background:linear-gradient(110deg,#243d31,#3c5843);color:#f8f5e9;padding:18px;border:2px solid #b69a62;box-shadow:inset 0 0 0 3px #ffffff12;margin-bottom:16px}
-.fifa-player-photo{width:104px;height:118px;background:#e8e5d9;border:2px solid #b69a62;display:grid;place-items:center;color:#314a38;font-size:30px;font-weight:900;overflow:hidden}
-.fifa-player-photo img{width:100%;height:100%;object-fit:cover}.fifa-player-main{display:flex;align-items:center;gap:16px}.fifa-rating{font:bold 42px Georgia,serif;color:#f0d58d;line-height:.9;text-align:center}.fifa-rating small{display:block;font: bold 10px Arial,sans-serif;letter-spacing:1px;margin-top:6px;color:#fff}.fifa-name{font:bold 25px Georgia,serif}.fifa-meta{font:12px Arial,sans-serif;color:#d6e0d5;margin-top:6px}.fifa-tier{display:inline-block;margin-top:9px;padding:5px 9px;border:1px solid #d4bd7e;color:#f0d58d;font: bold 10px Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase}.fifa-last{text-align:right;font:11px Arial,sans-serif;color:#d5dfd4;line-height:1.7}.fifa-last b{color:#fff}.fifa-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fifa-panel{padding:16px}.fifa-panel h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font: bold 16px Georgia,serif;border-bottom:2px solid #b69a62;padding-bottom:9px}.fifa-panel h3 b{font:bold 20px Georgia,serif;color:#8b713e}.fifa-stat-row{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 28px;gap:9px;align-items:center;margin:10px 0;font:11px Arial,sans-serif}.fifa-stat-row .bar{height:7px;background:#e8e6dc;border-radius:0}.fifa-stat-row .bar i{background:#597c5d;border-radius:0}.fifa-stat-row b{text-align:right;color:#3e5944}.screening-section{border:1px solid #ded8c8;background:#f7f5ed;padding:13px}.screening-section h3{margin:0 0 12px;font: bold 15px Georgia,serif;color:#354d3a}.screening-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.screening-grid label{display:grid;gap:5px;font-size:11px;font-weight:700;color:#586454}.screening-grid select{width:100%;padding:8px}.screening-section .screening-grid label select{font-size:12px}
-@media(max-width:700px){.fifa-card{grid-template-columns:76px 1fr;gap:12px}.fifa-player-photo{width:72px;height:88px}.fifa-player-main{gap:10px}.fifa-rating{font-size:32px}.fifa-name{font-size:18px}.fifa-last{grid-column:1/-1;text-align:left;border-top:1px solid #ffffff30;padding-top:8px}.fifa-groups{grid-template-columns:1fr}.screening-grid{grid-template-columns:1fr 1fr}}
+/* Kartu atribut pemain dan evaluasi */
+.-card{display:grid;grid-template-columns:112px 1fr 150px;gap:18px;align-items:center;background:linear-gradient(110deg,#243d31,#3c5843);color:#f8f5e9;padding:18px;border:2px solid #b69a62;box-shadow:inset 0 0 0 3px #ffffff12;margin-bottom:16px}
+.-player-photo{width:104px;height:118px;background:#e8e5d9;border:2px solid #b69a62;display:grid;place-items:center;color:#314a38;font-size:30px;font-weight:900;overflow:hidden}
+.-player-photo img{width:100%;height:100%;object-fit:cover}.-player-main{display:flex;align-items:center;gap:16px}.-rating{font:bold 42px Georgia,serif;color:#f0d58d;line-height:.9;text-align:center}.-rating small{display:block;font: bold 10px Arial,sans-serif;letter-spacing:1px;margin-top:6px;color:#fff}.-name{font:bold 25px Georgia,serif}.-meta{font:12px Arial,sans-serif;color:#d6e0d5;margin-top:6px}.-tier{display:inline-block;margin-top:9px;padding:5px 9px;border:1px solid #d4bd7e;color:#f0d58d;font: bold 10px Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase}.-last{text-align:right;font:11px Arial,sans-serif;color:#d5dfd4;line-height:1.7}.-last b{color:#fff}.-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.-panel{padding:16px}.-panel h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font: bold 16px Georgia,serif;border-bottom:2px solid #b69a62;padding-bottom:9px}.-panel h3 b{font:bold 20px Georgia,serif;color:#8b713e}.-stat-row{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 28px;gap:9px;align-items:center;margin:10px 0;font:11px Arial,sans-serif}.-stat-row .bar{height:7px;background:#e8e6dc;border-radius:0}.-stat-row .bar i{background:#597c5d;border-radius:0}.-stat-row b{text-align:right;color:#3e5944}.screening-section{border:1px solid #ded8c8;background:#f7f5ed;padding:13px}.screening-section h3{margin:0 0 12px;font: bold 15px Georgia,serif;color:#354d3a}.screening-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.screening-grid label{display:grid;gap:5px;font-size:11px;font-weight:700;color:#586454}.screening-grid select{width:100%;padding:8px}.screening-section .screening-grid label select{font-size:12px}
+@media(max-width:700px){.-card{grid-template-columns:76px 1fr;gap:12px}.-player-photo{width:72px;height:88px}.-player-main{gap:10px}.-rating{font-size:32px}.-name{font-size:18px}.-last{grid-column:1/-1;text-align:left;border-top:1px solid #ffffff30;padding-top:8px}.-groups{grid-template-columns:1fr}.screening-grid{grid-template-columns:1fr 1fr}}
 
 /* Radar statistik pemain dan dokumen rapor */
 .radar-card{margin:16px 0;display:flex;align-items:center;justify-content:center;gap:28px;padding:20px;flex-wrap:wrap}
@@ -174,7 +174,7 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
   .dash-stats .stat-label,.stat-label { font:650 10px/1.35 Inter,system-ui,sans-serif; }
   .dash-stats .stat-value,.stat-value { font:800 22px/1.1 Inter,system-ui,sans-serif; margin:8px 0 4px; }
   .stat-foot { font:400 10px/1.35 Inter,system-ui,sans-serif; }
-  .grid.two,.dash-panels,.grid.fifa-groups { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .grid.two,.dash-panels,.grid.-groups { grid-template-columns:minmax(0,1fr); gap:12px; }
   .dash-card { padding:15px; }
   .dash-card .section-head { margin-bottom:14px; }
   .dash-card h2,.section-head h2,.card h2 { font:750 14px/1.3 Inter,system-ui,sans-serif; }
@@ -215,16 +215,16 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
   .profile-data>div { padding:8px; border-radius:9px; }
   .profile-data b { font-size:11px; }
   .profile-data span { font-size:9px; }
-  .fifa-card { grid-template-columns:66px minmax(0,1fr); gap:10px; padding:12px; border-radius:14px; }
-  .fifa-player-photo { width:64px; height:78px; }
-  .fifa-player-main { gap:8px; min-width:0; }
-  .fifa-rating { font:800 30px/1 Georgia,serif; }
-  .fifa-name { font:750 16px/1.2 Inter,sans-serif; overflow-wrap:anywhere; }
-  .fifa-meta { font:10px/1.4 Inter,sans-serif; }
-  .fifa-last { grid-column:1/-1; font:10px/1.5 Inter,sans-serif; }
-  .fifa-panel { padding:13px; border-radius:12px; }
-  .fifa-panel h3 { font:750 14px Inter,sans-serif; }
-  .fifa-stat-row { grid-template-columns:minmax(78px,1fr) 1.4fr 25px; gap:7px; font:10px Inter,sans-serif; }
+  .-card { grid-template-columns:66px minmax(0,1fr); gap:10px; padding:12px; border-radius:14px; }
+  .-player-photo { width:64px; height:78px; }
+  .-player-main { gap:8px; min-width:0; }
+  .-rating { font:800 30px/1 Georgia,serif; }
+  .-name { font:750 16px/1.2 Inter,sans-serif; overflow-wrap:anywhere; }
+  .-meta { font:10px/1.4 Inter,sans-serif; }
+  .-last { grid-column:1/-1; font:10px/1.5 Inter,sans-serif; }
+  .-panel { padding:13px; border-radius:12px; }
+  .-panel h3 { font:750 14px Inter,sans-serif; }
+  .-stat-row { grid-template-columns:minmax(78px,1fr) 1.4fr 25px; gap:7px; font:10px Inter,sans-serif; }
   .screening-section { padding:11px; border-radius:11px; }
   .screening-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .screening-grid label { font:700 10px Inter,sans-serif; }
@@ -359,3 +359,9 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .gallery-public-toggle{display:flex;align-items:flex-start;gap:7px;font:12px Arial,sans-serif;color:#365747;line-height:1.4;cursor:pointer}
 .gallery-public-toggle input{margin:1px 0 0;accent-color:#236447;flex:0 0 auto}
 .gallery-state{color:#8b5b2a!important}.gallery-state.is-public{color:#18734a!important}
+
+/* Ikon navigasi klasik, satu warna, selaras dengan sidebar */
+.nav{display:flex;align-items:center;gap:12px;color:#eee9dc}
+.nav .nav-icon{font-family:Georgia,'Times New Roman',serif;font-style:normal;font-size:17px;line-height:1;width:22px;min-width:22px;text-align:center;color:#d8c49a}
+.nav:hover .nav-icon,.nav.active .nav-icon{color:#f0d58d}
+@media(max-width:600px){.nav .nav-icon{font-size:18px;width:24px;min-width:24px}}
