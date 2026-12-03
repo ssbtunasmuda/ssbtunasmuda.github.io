@@ -122,3 +122,7 @@ Lihat `PERBAIKAN-INTEGRASI.md` untuk rincian integrasi ID pemain, statistik, rap
 - Rapor menyertakan nilai Penilaian Progres bulanan (teknik, fisik, taktik, sikap & kedisiplinan), catatan perkembangan, hasil screening yang tersedia, serta Rekomendasi Bulanan pada rentang periode rapor.
 - Ranking ditampilkan pada bagian bawah menu Data Pemain dan dikelompokkan berdasarkan posisi utama. Skor gabungan menggunakan Penilaian Progres 60% dan OVR screening 40%; jika salah satu sumber belum tersedia, sistem memakai nilai yang tersedia. Pemain tanpa penilaian ditandai belum dinilai.
 - Ranking adalah alat bantu internal pelatih. Pemilihan pemain tetap mempertimbangkan kebutuhan taktik, kondisi, dan kehadiran.
+
+
+### Menu Ranking Pemain (v6)
+Ranking Pemain tersedia sebagai menu tersendiri di sidebar, terpisah dari Data Pemain. Daftar peringkat dikelompokkan menurut posisi utama dan menampilkan peringkat, skor level, OVR screening, progres terbaru, serta kategori perkembangan.

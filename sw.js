@@ -1,5 +1,5 @@
 // SIM-SSB: network-first untuk dokumen dan aset aplikasi agar GitHub Pages selalu menyajikan versi terbaru.
-const CACHE = "sim-ssb-cache-v23";
+const CACHE = "sim-ssb-cache-v24";
 const FILES = [
   "./", "./index.html", "./galeri.html", "./app.js", "./supabase-config.js",
   "./assets/style.css", "./manifest.webmanifest"
