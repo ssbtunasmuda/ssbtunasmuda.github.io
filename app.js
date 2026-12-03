@@ -312,17 +312,59 @@ function downloadPlayerBio(id){
 
 function formatBirth(p){const d=p.birth?new Date(p.birth+"T00:00:00"):null;return [p.birthPlace,d&&!isNaN(d)?d.toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"}):p.birth].filter(Boolean).join(", ")}
 function cardMarkup(p){
- const logo=db.settings.logo?`<img class="card-logo" src="${db.settings.logo}">`:`<div class="card-logo-fallback">TM</div>`;
+ const logo=db.settings.logo?`<img class="card-logo" src="${db.settings.logo}" alt="Logo SSB">`:`<div class="card-logo-fallback">TM</div>`;
  const photo=p.photo?`<img class="card-photo" src="${p.photo}" alt="Foto ${esc(p.name||"pemain")}">`:`<div class="card-photo card-photo-empty">FOTO</div>`;
- const performance=playerPerformance(p);
- return `<article class="id-card"><div class="id-head">${logo}<div class="id-club"><strong>${esc(clubName())}</strong><small>${esc(clubSubtitle())}</small></div><span class="card-tag">KARTU PEMAIN</span></div><div class="id-body">${photo}<div class="id-info"><label>NAMA PEMAIN</label><b class="id-name">${esc(p.name||"—")}</b><div class="id-position"><b>${esc(normalizedPosition(p.position)||"POSISI —")}</b><span>${esc(p.group||"Kelompok —")}</span></div><label>TEMPAT, TANGGAL LAHIR</label><b>${esc(formatBirth(p)||"—")}</b><small class="id-number">NO. INDUK · ${esc(p.code||"—")}</small></div><div class="card-overall"><b>${performance.score??"—"}</b><small>LEVEL</small></div></div><div class="id-foot"><div class="card-watermark">SSB TUNAS MUDA</div><div class="signature-area">${db.settings.chairSignature?`<img src="${db.settings.chairSignature}" class="signature-img">`:`<div class="signature-blank"></div>`}<span>${esc(db.settings.chairName||"Ketua SSB")}</span><small>KETUA SSB</small></div></div></article>`;
+ const address=p.address||p.alamat||"—";
+ return `<article class="id-card">
+   <header class="id-head">
+     <div class="id-logo">${logo}</div>
+     <div class="id-heading"><strong>${esc(clubName())}</strong><small>${esc(clubSubtitle())}</small></div>
+     <div class="id-logo id-logo-right">${logo}</div>
+   </header>
+   <div class="id-body">
+     ${photo}
+     <section class="id-info">
+       <h2>KARTU PEMAIN</h2>
+       <div class="id-field"><b>Nama Lengkap</b><span>:</span><strong>${esc(p.name||"—")}</strong></div>
+       <div class="id-field"><b>NIS</b><span>:</span><strong>${esc(p.code||"—")}</strong></div>
+       <div class="id-field"><b>T.T.L</b><span>:</span><strong>${esc(formatBirth(p)||"—")}</strong></div>
+       <div class="id-field"><b>Kelas</b><span>:</span><strong>${esc(p.group||"—")}</strong></div>
+       <div class="id-field"><b>Alamat</b><span>:</span><strong>${esc(address)}</strong></div>
+     </section>
+   </div>
+   <div class="id-ribbon"><span></span><b>SSB TUNAS MUDA</b></div>
+ </article>`;
 }
 function printPlayerCard(id){const p=db.players.find(x=>x.id===id);if(p)printCards([p]);}
 function printAllPlayerCards(){const list=db.players.filter(p=>p.status!=="Nonaktif"&&p.status!=="Keluar");if(!list.length)return alert("Belum ada pemain aktif untuk dicetak.");printCards(list);}
 function printCards(list){
  const w=window.open("","_blank");if(!w)return alert("Izinkan pop-up browser untuk mencetak kartu.");
  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Kartu Pemain - ${esc(clubName())}</title><style>
- @page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#173d32}.print-grid{display:grid;grid-template-columns:repeat(2,85.6mm);gap:6mm;align-content:start}.id-card{width:85.6mm;height:53.98mm;border:.4mm solid #9b9b7c;border-radius:1.5mm;overflow:hidden;background:#fbfaf4;position:relative;padding:3mm;break-inside:avoid;page-break-inside:avoid}.id-head{height:12mm;display:flex;align-items:center;gap:2.5mm;border-bottom:.4mm double #b9ad8e;padding-bottom:2mm}.card-logo{width:10mm;height:10mm;object-fit:contain}.card-logo-fallback{width:10mm;height:10mm;border-radius:1mm;background:#344f3d;color:#d8bd7e;display:grid;place-items:center;font-weight:bold}.id-head strong{font-size:9pt;display:block;text-transform:uppercase;max-width:48mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.id-head small{font-size:6pt;color:#66796e}.card-tag{margin-left:auto;font-size:5.5pt;letter-spacing:.5pt;color:#99752e;font-weight:bold}.id-body{display:flex;gap:3mm;padding-top:3mm;height:27mm}.card-photo{width:19mm;height:23mm;object-fit:cover;border-radius:1.5mm;border:.3mm solid #d3ded6}.card-photo-empty{display:grid;place-items:center;background:#e9efea;color:#87968c;font-size:7pt}.id-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1mm}.id-info label{font-size:5.3pt;color:#718078;letter-spacing:.4pt}.id-info b{font-size:7.2pt;line-height:1.2;overflow-wrap:anywhere}.id-info .id-name{font-size:10pt;text-transform:uppercase;color:#173d32}.id-number{margin-top:auto;font-size:6pt;color:#829087;letter-spacing:.5pt}.id-foot{position:absolute;bottom:2mm;left:3mm;right:3mm;height:10mm;border-top:.35mm double #b9ad8e;display:flex;align-items:end;justify-content:space-between}.signature-area{width:31mm;display:flex;flex-direction:column;align-items:center;font-size:5.5pt;position:relative}.signature-img{height:6mm;max-width:25mm;object-fit:contain}.signature-blank{height:6mm}.signature-area span{font-weight:bold;border-top:.2mm solid #8b9a90;width:100%;text-align:center;padding-top:.5mm}.signature-area small{font-size:5pt;color:#718078}.card-watermark{font-size:6pt;letter-spacing:.7pt;font-weight:bold;color:#a7b5aa}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-grid{gap:5mm}}
+ @page{size:A4;margin:10mm}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:Arial,sans-serif;color:#073d54}
+ .print-grid{display:grid;grid-template-columns:repeat(2,85.6mm);gap:6mm;align-content:start}
+ .id-card{width:85.6mm;height:53.98mm;position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:1.2mm;background:#fbfaf7;break-inside:avoid;page-break-inside:avoid}
+ .id-head{height:14mm;background:#06445c;color:#fff;display:grid;grid-template-columns:16mm 1fr 16mm;align-items:center;padding:1.5mm 3mm;gap:2mm}
+ .id-logo{width:12mm;height:12mm;display:grid;place-items:center}
+ .card-logo{width:100%;height:100%;object-fit:contain}
+ .card-logo-fallback{width:10mm;height:10mm;border-radius:50%;background:#d7a52c;color:#073d54;display:grid;place-items:center;font-weight:900;font-size:8pt}
+ .id-heading{text-align:center;min-width:0}
+ .id-heading strong{display:block;font-size:11pt;line-height:1.1;letter-spacing:.2pt;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .id-heading small{display:block;font-size:6.2pt;margin-top:1mm;color:#e7f0f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .id-body{height:34mm;display:flex;gap:4mm;padding:3.5mm 4mm 2mm;align-items:flex-start;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fbfaf7 72%,#f0efeb 100%)}
+ .card-photo{width:16mm;height:26mm;flex:0 0 16mm;object-fit:cover;object-position:center 20%;border: .45mm solid #aab7bd;border-radius:2mm;background:#fff}
+ .card-photo-empty{display:grid;place-items:center;color:#73838a;font-size:8pt;font-weight:bold}
+ .id-info{flex:1;min-width:0;padding-top:.3mm}
+ .id-info h2{font-size:12pt;line-height:1;margin:0 0 2mm;color:#06445c;letter-spacing:.2pt}
+ .id-field{display:grid;grid-template-columns:23mm 2mm minmax(0,1fr);gap:1mm;align-items:start;margin:.85mm 0;font-size:6.4pt;line-height:1.18;color:#06445c}
+ .id-field b{font-size:6.4pt;font-weight:700}
+ .id-field span{font-weight:bold}
+ .id-field strong{font-weight:600;overflow-wrap:anywhere;color:#183f4d}
+ .id-ribbon{position:absolute;bottom:0;left:0;right:0;height:5.8mm;background:#ffd000;display:flex;align-items:center;justify-content:flex-end;padding-right:4mm;color:#06445c;font-size:6pt;letter-spacing:.8pt;font-weight:900}
+ .id-ribbon:before{content:"";position:absolute;left:0;top:0;width:48%;height:100%;background:#06445c;clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
+ .id-ribbon b{position:relative;z-index:1}
+ @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-grid{gap:5mm}}
  </style></head><body><main class="print-grid">${list.map(cardMarkup).join("")}</main><script>window.onload=()=>{setTimeout(()=>window.print(),500)};<\/script></body></html>`);
  w.document.close();
 }
