@@ -23,3 +23,24 @@ Perbaikan ini tidak mengubah tabel/konfigurasi Supabase, data pemain, absensi, t
 8. Formulir menampilkan panduan indikator, status pratinjau, dan keterangan agar screening utama tidak tercampur dengan progres bulanan.
 
 Pemeriksaan rilis: `node --check app.js`, `node --check sw.js`, dan `unzip -t` berhasil. Belum dilakukan uji langsung terhadap proyek Supabase produksi atau browser pengguna.
+
+
+## V30 — Perbaikan Prioritas 1: Integrasi penilaian pemain
+
+Perbaikan ini menargetkan konsistensi alur screening teknis, progres bulanan, statistik pemain, dan rapor tanpa mengubah struktur database atau menghapus data lama.
+
+1. **ID pemain konsisten.** Seluruh pencarian progres dan screening menggunakan `linkedPlayerId()` yang menormalkan `playerId`/`player` untuk kompatibilitas arsip lama.
+2. **Screening terpilih konsisten.** Pemilihan screening memakai rentang tanggal rapor dan urutan tanggal terbaru; screening terstruktur diprioritaskan untuk perhitungan OVR. Arsip penilaian lama tetap dapat dibaca sebagai riwayat, tetapi tidak dipakai untuk membuat OVR posisi yang tidak didukung atribut lengkap.
+3. **Progres bulanan menjadi sumber data langsung.** Statistik, jumlah catatan pada daftar rapor, dan PDF rapor membaca `monthlyAssessments` berdasarkan ID pemain serta rentang bulan rapor. Perubahan progres setelah rapor dibuat akan ikut terlihat saat rapor dibuka/diunduh ulang; snapshot lama tidak lagi menjadi sumber tampilan utama.
+4. **Rata-rata progres tervalidasi.** Rata-rata bulanan dihitung hanya jika kelima aspek (fisik, teknik, taktik, mental, disiplin) valid pada skala 1–5. Nilai tidak lengkap tidak disamarkan menjadi rata-rata penuh atau nol pada grafik.
+5. **Rapor menampilkan ringkasan progres periode.** PDF rapor memuat nilai per aspek, rata-rata bulanan yang valid, catatan, dan jumlah catatan terbaru dari sumber data yang sama.
+6. **Grafik OVR dan progres dipisahkan.** Grafik OVR hanya memakai screening atribut terstruktur; grafik progres hanya memakai bulan dengan kelima nilai lengkap. Progres bulanan tidak mengubah OVR.
+7. **Kompatibilitas data lama.** Catatan screening lama tetap bisa muncul di daftar/riwayat dan bagian rapor. Tidak ada migrasi destruktif, reset, atau perubahan pada data keuangan.
+8. **Pembaruan cache.** Cache Service Worker dinaikkan ke `sim-ssb-cache-v30`; query versi `app.js` dan `sw.js` diperbarui agar browser mengambil aset terbaru.
+
+### Pemeriksaan V30
+
+- `node --check app.js` — lulus.
+- `node --check sw.js` — lulus.
+- Pemeriksaan konsistensi sumber progres pada statistik, daftar rapor, dan PDF — diperbarui ke helper yang sama.
+- Pengujian login, RLS, Supabase Realtime, dan dua perangkat harus tetap dilakukan pada proyek Supabase aktif sebelum rilis produksi; tidak dapat dibuktikan hanya dari arsip ZIP.

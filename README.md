@@ -130,3 +130,8 @@ Ranking Pemain tersedia sebagai menu tersendiri di sidebar, terpisah dari Data P
 ## Pembaruan V29 — Evaluasi pemain terintegrasi
 
 Versi ini melengkapi delapan prioritas evaluasi: integrasi progres bulanan ke screening/statistik/rapor, rubrik per indikator, perbandingan screening, grafik tren OVR dan progres, pratinjau sebelum simpan, serta penyempurnaan formulir. Progres bulanan tetap terpisah dari OVR screening agar OVR tidak dihitung dari data yang tidak setara. Tidak ada reset data otomatis. Lihat `RIWAYAT-PERBAIKAN-SCREENING.md` untuk rincian.
+
+
+## V30 — Integrasi penilaian pemain
+
+V30 memperbaiki konsistensi sumber data screening dan progres bulanan pada Statistik Pemain serta Rapor. Rapor kini mengambil progres langsung dari data bulanan sesuai pemain dan periode, bukan mengandalkan snapshot lama. Screening atribut terstruktur menjadi sumber OVR; progres bulanan tetap berdiri sendiri dan tidak mengubah OVR. Data lama dan keuangan dipertahankan. Lihat `RIWAYAT-PERBAIKAN-SCREENING.md` untuk rincian perubahan dan pemeriksaan.

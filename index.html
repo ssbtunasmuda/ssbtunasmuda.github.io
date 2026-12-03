@@ -33,13 +33,13 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js?v=13"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="./app.js?v=29"></script>
+<script src="./app.js?v=30"></script>
 <script>
 // Cek pembaruan saat halaman dibuka/kembali aktif tanpa memaksa reload,
 // agar isian formulir pengguna tidak hilang.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=20", {updateViaCache: "none"})
+    navigator.serviceWorker.register("./sw.js?v=21", {updateViaCache: "none"})
       .then(reg => reg.update().catch(() => {}))
       .catch(() => {});
   });
