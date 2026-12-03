@@ -115,3 +115,10 @@ Service Worker menggunakan strategi network-first untuk file aplikasi. Saat onli
 ## Catatan perbaikan integrasi V18
 
 Lihat `PERBAIKAN-INTEGRASI.md` untuk rincian integrasi ID pemain, statistik, rapor, Supabase, dan jaminan bahwa data keuangan tidak dimigrasikan atau dihapus.
+
+
+## Pembaruan desain kartu, rapor, dan ranking posisi
+- Kartu pemain diperbarui dengan proporsi foto portrait, area nama/posisi/kelompok, nomor induk, dan skor level ringkas. Foto mengikuti hasil crop dari editor foto pemain.
+- Rapor menyertakan nilai Penilaian Progres bulanan (teknik, fisik, taktik, sikap & kedisiplinan), catatan perkembangan, hasil screening yang tersedia, serta Rekomendasi Bulanan pada rentang periode rapor.
+- Ranking ditampilkan pada bagian bawah menu Data Pemain dan dikelompokkan berdasarkan posisi utama. Skor gabungan menggunakan Penilaian Progres 60% dan OVR screening 40%; jika salah satu sumber belum tersedia, sistem memakai nilai yang tersedia. Pemain tanpa penilaian ditandai belum dinilai.
+- Ranking adalah alat bantu internal pelatih. Pemilihan pemain tetap mempertimbangkan kebutuhan taktik, kondisi, dan kehadiran.

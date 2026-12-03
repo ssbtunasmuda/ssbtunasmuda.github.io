@@ -424,3 +424,23 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .fifa-card-meta{font-size:11px;color:#f0e6c8;line-height:1.5}
 .fifa-card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:13px;color:#f5df9d;font-size:9px;font-weight:800;letter-spacing:.08em}
 @media(max-width:480px){.fifa-player-card{grid-template-columns:88px minmax(0,1fr);gap:0 9px;min-height:195px;padding:13px 12px}.fifa-card-rating{font-size:31px}.fifa-card-portrait,.fifa-card-portrait img{height:112px}.fifa-card-name{font-size:19px}.fifa-card-bottom{font-size:8px}}
+
+
+/* Penyempurnaan kartu pemain dan ranking posisi */
+.id-card{background:linear-gradient(145deg,#fffdf7 0%,#f1f4ed 100%)}
+.card-photo{width:22mm;height:27mm;object-fit:cover;object-position:center 22%;background:#e6ece6;border: .35mm solid #c4d1c7}
+.id-body{height:27mm;gap:3mm;padding-top:2.5mm}
+.id-info{gap:.8mm}.id-info .id-name{font-size:9.5pt;line-height:1.15}
+.ranking-section{margin-top:18px;padding:16px}.ranking-section .section-head{align-items:flex-start}
+.ranking-group{margin-top:16px}.ranking-group h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:#294b38}.ranking-group h4 span{font-size:11px;font-weight:500;color:#78857d}
+.rank-number{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e9eee9;color:#294b38;font-weight:900}
+.rank-1{background:#e9d59a;color:#5c4310}.rank-2{background:#dce2e5;color:#40515b}.rank-3{background:#d9b49a;color:#633d25}
+.ranking-source{display:block;font-size:10px;margin-top:2px;max-width:170px}
+.monthly-rec{border-left:3px solid #b69a62;padding:2px 0 2px 12px;margin:12px 0}.monthly-rec p{margin:4px 0}
+@media(max-width:700px){.ranking-section{padding:12px}.ranking-section .section-head{display:block}.ranking-section .section-head .btn{margin-top:10px}.ranking-group .table-wrap{overflow-x:auto}.ranking-group table{min-width:720px}}
+
+.id-club{min-width:0}.id-club strong{max-width:46mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id-position{display:flex;align-items:center;gap:4px;margin:0 0 1mm}.id-position b{font-size:6pt!important;color:#fff!important;background:#315b42;padding:1mm 2mm;border-radius:1mm}.id-position span{font-size:5.8pt;color:#66796e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-overall{width:10mm;flex:0 0 10mm;align-self:flex-start;text-align:center;border-left:.3mm solid #d1d9d1;padding-left:2mm;color:#315b42}.card-overall b{display:block;font-size:15pt;line-height:1}.card-overall small{font-size:5pt;letter-spacing:.5pt;font-weight:bold}
+.card-photo{width:21mm;height:24mm;object-fit:cover;object-position:center 20%;flex:0 0 21mm}
+.fifa-card-portrait img{object-fit:cover;object-position:center 18%;border-radius:8px}
