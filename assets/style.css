@@ -389,3 +389,38 @@ body{background:#eeece4;font-family:Georgia,'Times New Roman',serif;color:#292e2
 .player-form-section .field .input,.player-form-section .field textarea{width:100%;box-sizing:border-box}
 .player-form-section .field small{display:block;margin-top:5px;line-height:1.45}
 @media(max-width:620px){.player-form-section{padding:11px}.player-form-section .form-grid{grid-template-columns:1fr}.player-form-section .field.full{grid-column:auto}}
+
+
+/* Kartu pemain bergaya football game / FIFA Ultimate Team */
+.fifa-player-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;max-width:570px;min-height:220px;margin:14px 0 16px;padding:17px 18px 15px;border:3px solid #d7bd76;border-radius:18px;background:radial-gradient(ellipse at 18% 18%,rgba(255,231,165,.35),transparent 35%),linear-gradient(135deg,#173d32 0%,#285b45 48%,#102c25 100%);box-shadow:0 12px 26px rgba(20,48,36,.22),inset 0 0 0 2px rgba(255,244,202,.22);color:#fff8df}
+.fifa-player-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(239,213,150,.45);border-radius:11px;pointer-events:none;z-index:-1}
+.fifa-card-top{grid-column:1;grid-row:1;display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:1}
+.fifa-card-rating{font-size:36px;font-weight:900;line-height:.9;color:#f5df9d;text-shadow:0 2px 4px #10251d}
+.fifa-card-rating small{display:block;margin-top:5px;font-size:10px;letter-spacing:.16em}
+.fifa-card-club{font:900 14px Georgia,serif;letter-spacing:.12em;color:#f5df9d;border:1px solid rgba(245,223,157,.6);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.fifa-card-portrait{grid-column:1;grid-row:2;align-self:center;display:grid;place-items:center;height:128px;margin-top:5px;color:#f5df9d;font:900 42px Georgia,serif;text-shadow:0 3px 8px #081c15}
+.fifa-card-portrait img{width:100%;height:128px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 5px rgba(0,0,0,.28))}
+.fifa-card-info{grid-column:2;grid-row:1 / span 2;align-self:end;min-width:0;padding:10px 0 3px}
+.fifa-card-position{display:flex;gap:9px;align-items:center;color:#f5df9d;font-size:12px;font-weight:900;letter-spacing:.09em}
+.fifa-card-position span{padding:3px 7px;border:1px solid rgba(245,223,157,.45);border-radius:20px;font-size:10px}
+.fifa-card-name{margin:9px 0 5px;padding-bottom:7px;border-bottom:1px solid rgba(245,223,157,.55);font-size:clamp(20px,3vw,27px);font-weight:950;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+.fifa-card-meta{font-size:11px;color:#f0e6c8;line-height:1.5}
+.fifa-card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:13px;color:#f5df9d;font-size:9px;font-weight:800;letter-spacing:.08em}
+@media(max-width:480px){.fifa-player-card{grid-template-columns:88px minmax(0,1fr);gap:0 9px;min-height:195px;padding:13px 12px}.fifa-card-rating{font-size:31px}.fifa-card-portrait,.fifa-card-portrait img{height:112px}.fifa-card-name{font-size:19px}.fifa-card-bottom{font-size:8px}}
+
+/* Kartu pemain bergaya football game / FIFA Ultimate Team */
+.fifa-player-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;max-width:570px;min-height:220px;margin:14px 0 16px;padding:17px 18px 15px;border:3px solid #d7bd76;border-radius:18px;background:radial-gradient(ellipse at 18% 18%,rgba(255,231,165,.35),transparent 35%),linear-gradient(135deg,#173d32 0%,#285b45 48%,#102c25 100%);box-shadow:0 12px 26px rgba(20,48,36,.22),inset 0 0 0 2px rgba(255,244,202,.22);color:#fff8df}
+.fifa-player-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(239,213,150,.45);border-radius:11px;pointer-events:none;z-index:-1}
+.fifa-card-top{grid-column:1;grid-row:1;display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:1}
+.fifa-card-rating{font-size:36px;font-weight:900;line-height:.9;color:#f5df9d;text-shadow:0 2px 4px #10251d}
+.fifa-card-rating small{display:block;margin-top:5px;font-size:10px;letter-spacing:.16em}
+.fifa-card-club{font:900 14px Georgia,serif;letter-spacing:.12em;color:#f5df9d;border:1px solid rgba(245,223,157,.6);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.fifa-card-portrait{grid-column:1;grid-row:2;align-self:center;display:grid;place-items:center;height:128px;margin-top:5px;color:#f5df9d;font:900 42px Georgia,serif;text-shadow:0 3px 8px #081c15}
+.fifa-card-portrait img{width:100%;height:128px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 5px rgba(0,0,0,.28))}
+.fifa-card-info{grid-column:2;grid-row:1 / span 2;align-self:end;min-width:0;padding:10px 0 3px}
+.fifa-card-position{display:flex;gap:9px;align-items:center;color:#f5df9d;font-size:12px;font-weight:900;letter-spacing:.09em}
+.fifa-card-position span{padding:3px 7px;border:1px solid rgba(245,223,157,.45);border-radius:20px;font-size:10px}
+.fifa-card-name{margin:9px 0 5px;padding-bottom:7px;border-bottom:1px solid rgba(245,223,157,.55);font-size:clamp(20px,3vw,27px);font-weight:950;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+.fifa-card-meta{font-size:11px;color:#f0e6c8;line-height:1.5}
+.fifa-card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:13px;color:#f5df9d;font-size:9px;font-weight:800;letter-spacing:.08em}
+@media(max-width:480px){.fifa-player-card{grid-template-columns:88px minmax(0,1fr);gap:0 9px;min-height:195px;padding:13px 12px}.fifa-card-rating{font-size:31px}.fifa-card-portrait,.fifa-card-portrait img{height:112px}.fifa-card-name{font-size:19px}.fifa-card-bottom{font-size:8px}}
