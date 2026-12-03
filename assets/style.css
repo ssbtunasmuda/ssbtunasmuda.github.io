@@ -683,3 +683,12 @@ footer{color:#98796c}
 .brand small{display:block!important;color:#F2C88F!important;font-family:Georgia,serif!important;font-size:12px!important;margin-top:5px}
 .crest{border-radius:50%!important}
 @media(max-width:900px){.brand-copy{display:none!important}.brand{justify-content:center;padding:4px 0 24px}.crest{width:48px;height:48px;flex-basis:48px}}
+
+/* Screening & development monitoring improvements */
+.assessment-trend{margin:16px 0;padding:18px 20px;background:#fffdf6;border:1px solid #dfcfad;border-radius:12px;overflow:hidden}
+.assessment-trend h4{margin:0 0 8px;color:#59382f;font-family:Georgia,serif;font-size:17px}
+.assessment-trend svg{display:block;width:100%;height:auto;max-height:230px;overflow:visible}
+.screening-section .screening-grid label small{display:block;margin-top:5px;font-size:11px;line-height:1.4;font-weight:400;color:#817164}
+#screeningPreview,#monthlyPreview{border-left:4px solid #4d9c88;background:#f1f8f3;padding:12px 15px;border-radius:8px;line-height:1.6}
+#screeningPreview strong,#monthlyPreview strong{font-size:1.12em;color:#286b55}
+@media(max-width:700px){.assessment-trend{padding:12px}.assessment-trend svg{min-width:480px}.assessment-trend{overflow-x:auto}}

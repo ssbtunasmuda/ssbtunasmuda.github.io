@@ -126,3 +126,7 @@ Lihat `PERBAIKAN-INTEGRASI.md` untuk rincian integrasi ID pemain, statistik, rap
 
 ### Menu Ranking Pemain (v6)
 Ranking Pemain tersedia sebagai menu tersendiri di sidebar, terpisah dari Data Pemain. Daftar peringkat dikelompokkan menurut posisi utama dan menampilkan peringkat, skor level, OVR screening, progres terbaru, serta kategori perkembangan.
+
+## Pembaruan V29 — Evaluasi pemain terintegrasi
+
+Versi ini melengkapi delapan prioritas evaluasi: integrasi progres bulanan ke screening/statistik/rapor, rubrik per indikator, perbandingan screening, grafik tren OVR dan progres, pratinjau sebelum simpan, serta penyempurnaan formulir. Progres bulanan tetap terpisah dari OVR screening agar OVR tidak dihitung dari data yang tidak setara. Tidak ada reset data otomatis. Lihat `RIWAYAT-PERBAIKAN-SCREENING.md` untuk rincian.
